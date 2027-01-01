@@ -25,15 +25,6 @@ import ribbon from "@/assets/ribbon.jpg";
 import fibre from "@/assets/fibre.jpg";
 import heroSlab from "@/assets/hero-slab.jpg";
 
-const BENTO_ART = {
-  command: "/images/bento/cpanel-command.png",
-  ownership: "/images/bento/ownership-vault.svg",
-  launch: "/images/bento/instant-launch.png",
-  resilience: "/images/bento/resilience-ring.svg",
-  orbit: "/images/bento/nagavision-orbit.svg",
-  handbook: "/images/bento/free-handbook.png",
-};
-
 const HANDBOOK_URL = "/Orchestrating_Digital_Worlds.pdf";
 
 export const Route = createFileRoute("/")({
@@ -417,8 +408,8 @@ function Handover() {
         <Reveal delay={140}>
           <figure className="mx-auto max-w-md overflow-hidden rounded-[2rem] bg-sand shadow-float lg:max-w-none">
             <img
-              src={ribbon}
-              alt="Glossy gradient ribbon sculpture in coral, magenta and blue"
+              src={fibre}
+              alt="Fibre optic light trails representing connected infrastructure"
               loading="lazy"
               width={1408}
               height={1408}
@@ -620,7 +611,7 @@ function Faq() {
 
 function HandbookBanner() {
   return (
-    <section className="bg-[oklch(0.972_0.014_250)]">
+    <section className="naga-handbook bg-background">
       <div className="mx-auto max-w-7xl px-5 py-40 sm:px-8 lg:py-[9rem]">
         <Reveal>
           <a
@@ -631,7 +622,7 @@ function HandbookBanner() {
             <div className="relative flex flex-1 flex-col justify-center gap-4 p-8 sm:p-12">
               <p
                 className="text-[0.62rem] font-semibold tracking-[0.2em] uppercase"
-                style={{ color: "#67e8f9" }}
+                style={{ color: "#caff3e" }}
               >
                 Free download
               </p>
@@ -647,11 +638,11 @@ function HandbookBanner() {
             </div>
             <div className="relative min-h-[16rem] flex-1 overflow-hidden">
               <img
-                src={BENTO_ART.handbook}
+                src={fibre}
                 alt="The Vibecoders Handbook"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/40 to-transparent max-md:bg-gradient-to-t" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0b0f0a] via-[#0b0f0a]/40 to-transparent max-md:bg-gradient-to-t" />
             </div>
           </a>
         </Reveal>
