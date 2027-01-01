@@ -307,7 +307,7 @@ function Checkout() {
             <div className="mt-5 flex gap-2 rounded-full bg-muted p-1 text-xs font-semibold">
               {[
                 ["Monthly", false],
-                ["Annual −20%", true],
+                ["Annual billing", true],
               ].map(([label, val]) => (
                 <button
                   key={String(label)}
