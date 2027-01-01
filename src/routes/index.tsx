@@ -21,7 +21,6 @@ import { Reveal } from "@/components/site/Reveal";
 import { PLANS } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import fibre from "@/assets/fibre.jpg";
-import heroSlab from "@/assets/hero-slab.jpg";
 
 const HANDBOOK_URL = "/Orchestrating_Digital_Worlds.pdf";
 
@@ -128,7 +127,7 @@ function Hero() {
         </div>
         <Reveal delay={180} className="relative z-10 mx-auto w-full max-w-[620px] lg:ml-auto">
           <div className="naga-hero-art relative overflow-hidden rounded-[2rem]">
-            <img src={heroSlab} alt="Modernist glass architecture with an illuminated facade" fetchPriority="high" className="aspect-[4/5] w-full object-cover" />
+            <img src="https://images.pexels.com/photos/37730212/pexels-photo-37730212.jpeg?cs=srgb&dl=pexels-cookiecutter-37730212.jpg&fm=jpg" alt="Server racks in a data centre with illuminated status lights" fetchPriority="high" className="aspect-[4/5] w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#080b08]/75 via-transparent to-white/5" />
             <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 sm:inset-x-7 sm:bottom-7">
               <div>
