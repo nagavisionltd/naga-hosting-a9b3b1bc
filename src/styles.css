@@ -2025,3 +2025,44 @@ body {
 @media (max-width: 639px) {
   .nh-hero-video { opacity: .24; }
 }
+
+
+/* NAGA STANDARD ALIGNMENT — warm editorial canvas around image-led routes */
+.nh-routes {
+  background:
+    radial-gradient(ellipse at 88% 4%, rgba(202,255,62,.13), transparent 28%),
+    #f2f3ed;
+  color: #151a17;
+}
+
+.nh-routes-atmosphere {
+  opacity: .035;
+  background-image:
+    linear-gradient(rgba(21,26,23,.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21,26,23,.22) 1px, transparent 1px);
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.nh-routes .nh-routes-heading h2 {
+  color: #151a17 !important;
+}
+
+.nh-routes .nh-routes-heading h2 span {
+  color: #739b18;
+}
+
+.nh-routes .nh-routes-heading > p:last-child {
+  color: #657067 !important;
+}
+
+.nh-routes > .relative.z-10 {
+  padding-top: clamp(5.5rem, 9vw, 8.5rem);
+  padding-bottom: clamp(5.5rem, 9vw, 8.5rem);
+}
+
+@media (max-width: 767px) {
+  .nh-routes > .relative.z-10 {
+    padding-top: 72px;
+    padding-bottom: 76px;
+  }
+}
