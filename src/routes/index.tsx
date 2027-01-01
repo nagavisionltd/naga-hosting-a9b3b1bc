@@ -231,7 +231,7 @@ function Hero() {
       gsap.fromTo(".nh-hero-copy > *", { autoAlpha: 0, y: 24 }, {
         autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12, ease: "power3.out", delay: 0.12,
       });
-      gsap.fromTo(".nh-float-panel", { autoAlpha: 0, y: 34, rotate: 0 }, {
+      gsap.fromTo(".nh-float-panel", { autoAlpha: 0, y: 34, scale: 0.96 }, {
         autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.16, ease: "power4.out", delay: 0.35,
       });
       gsap.to(".nh-hero-ring-one", { rotation: 360, duration: 48, repeat: -1, ease: "none" });
@@ -924,7 +924,7 @@ function HandbookBanner() {
 function FinalCta() {
   return (
     <section className="nh-final-cta relative isolate flex min-h-[620px] items-center overflow-hidden px-5 py-28 sm:px-8">
-      <div className="nh-final-image" style={{ backgroundImage: "url(" + fibre + ")" }} aria-hidden="true" />
+      <div className="nh-final-image" aria-hidden="true" />
       <div className="nh-final-glow" aria-hidden="true" />
       <div className="nh-final-grid" aria-hidden="true" />
       <Reveal className="relative z-10 mx-auto max-w-5xl text-center">
