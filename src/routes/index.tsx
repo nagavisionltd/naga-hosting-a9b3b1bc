@@ -158,9 +158,9 @@ function Hero() {
 
 function AudiencePaths() {
   const paths = [
-    { number: "01", title: "Get Online", hook: "Starting a business website?", body: "Get your business online with reliable hosting, professional email and the tools to build your presence.", price: "Plans from £10 / month", plan: "launch" },
+    { number: "01", title: "Get Online", hook: "Starting a business website?", body: "Get your business online with reliable hosting, professional email and the tools to build your presence.", price: "Plans from £10 / month", plan: "launch", planName: "Starter" },
     { number: "02", title: "Stay Online", hook: "Already have a website?", body: "Keep your existing website running. Move your hosting to Naga with free migration and full cPanel control.", price: "Plans from £10 / month", plan: "launch" },
-    { number: "03", title: "Power Your Store", hook: "Running an ecommerce business?", body: "Give your online shop room to grow with more storage, multiple websites and resources for a busier business.", price: "Growing plans from £25 / month", plan: "studio" },
+    { number: "03", title: "Power Your Store", hook: "Running an ecommerce business?", body: "Give your online shop room to grow with more storage, multiple websites and resources for a busier business.", price: "Growing plans from £25 / month", plan: "studio", planName: "Founder Pro" },
   ];
   return (
     <section className="naga-audience-paths bg-[#f7f8f3] px-5 py-20 text-[#11140f] sm:px-8 lg:py-28">
@@ -172,12 +172,12 @@ function AudiencePaths() {
         <div className="grid gap-4 lg:grid-cols-3">
           {paths.map((path, i) => (
             <Reveal key={path.number} delay={i * 90}>
-              <a href={"#plans-" + path.plan} className="naga-audience-card group flex h-full min-h-[330px] flex-col rounded-[1.6rem] border border-[#dfe4d8] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#a8cf4a] hover:shadow-[0_24px_60px_-35px_rgba(36,54,14,.35)] sm:p-8">
+              <a href={"/checkout?plan=" + path.plan} className="naga-audience-card group flex h-full min-h-[330px] flex-col rounded-[1.6rem] border border-[#dfe4d8] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#a8cf4a] hover:shadow-[0_24px_60px_-35px_rgba(36,54,14,.35)] sm:p-8">
                 <span className="text-[0.62rem] font-extrabold tracking-[0.18em] text-[#8a9380]">{path.number} / NAGA HOST</span>
                 <h3 className="mt-8 font-display text-3xl font-extrabold tracking-[-0.05em]">{path.title}</h3>
                 <p className="mt-2 text-sm font-bold text-[#7da91d]">{path.hook}</p>
                 <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#62695c]">{path.body}</p>
-                <div className="mt-auto flex items-end justify-between gap-3 border-t border-[#e8ebe4] pt-6"><div><p className="text-[0.58rem] font-extrabold uppercase tracking-[0.13em] text-[#899080]">Starting point</p><p className="mt-1 text-sm font-extrabold">{path.price}</p></div><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#b8ed3b] text-[#11140f] transition-transform group-hover:translate-x-1"><MoveRight className="h-5 w-5" /></span></div>
+                <div className="mt-auto flex items-end justify-between gap-3 border-t border-[#e8ebe4] pt-6"><div><p className="text-[0.58rem] font-extrabold uppercase tracking-[0.13em] text-[#899080]">Starting point</p><p className="mt-1 text-sm font-extrabold">{path.price}</p><p className="mt-2 text-[0.65rem] font-bold text-[#7da91d]">Choose {path.planName} →</p></div><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#b8ed3b] text-[#11140f] transition-transform group-hover:translate-x-1"><MoveRight className="h-5 w-5" /></span></div>
               </a>
             </Reveal>
           ))}
