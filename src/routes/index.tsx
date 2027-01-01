@@ -21,7 +21,6 @@ import { Reveal } from "@/components/site/Reveal";
 import { SignalCanvas } from "@/components/site/SignalCanvas";
 import { PLANS } from "@/lib/plans";
 import { cn } from "@/lib/utils";
-import ribbon from "@/assets/ribbon.jpg";
 import fibre from "@/assets/fibre.jpg";
 import heroSlab from "@/assets/hero-slab.jpg";
 
