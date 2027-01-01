@@ -281,9 +281,10 @@ function Pricing() {
                   <p className="font-display text-lg font-bold">{item.name}</p>
                   <p className="mt-1 text-xs text-muted-foreground">{item.tagline}</p>
                 </div>
-                <span className="font-display text-xl font-bold">
-                  £{(annual ? item.annual : item.monthly).toFixed(2)}
-                </span>
+                <div className="text-right">
+                  <span className="font-display text-xl font-bold">£{(annual ? item.annual : item.monthly).toFixed(2)}</span>
+                  <span className="mt-0.5 block text-[0.58rem] font-medium text-muted-foreground">{annual ? "per month · billed yearly" : "per month"}</span>
+                </div>
               </div>
             </button>
           ))}
