@@ -521,3 +521,43 @@ section.bg-foreground .border-background\/15 { border-color: rgba(16,21,12,.18) 
 .naga-handbook { background: #0b0f0a !important; }
 .naga-handbook > div { border-color: rgba(255,255,255,.1); }
 .naga-handbook a { border-color: rgba(255,255,255,.14); }
+
+
+/* Conversion-first pricing presentation */
+.naga-pricing { position: relative; isolation: isolate; }
+.naga-pricing::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 -4vw;
+  background: linear-gradient(180deg, rgba(202,255,62,.035), transparent 24%, transparent 78%, rgba(202,255,62,.025));
+  border-top: 1px solid rgba(255,255,255,.07); border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.naga-plan-choice {
+  min-height: 112px; background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  border-color: rgba(255,255,255,.1);
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), border-color .28s ease, background .28s ease, box-shadow .28s ease;
+}
+.naga-plan-choice:hover { transform: translateY(-3px); border-color: rgba(202,255,62,.32); }
+.naga-plan-choice.is-selected {
+  background: linear-gradient(145deg, rgba(202,255,62,.14), rgba(202,255,62,.035));
+  border-color: rgba(202,255,62,.72);
+  box-shadow: inset 0 0 0 1px rgba(202,255,62,.2), 0 18px 50px rgba(0,0,0,.22);
+}
+.naga-plan-choice.is-selected::after {
+  content: "SELECTED"; position: absolute; top: 12px; right: 14px; color: #caff3e;
+  font-size: 8px; font-weight: 800; letter-spacing: .16em;
+}
+.naga-plan-choice .font-display.text-xl { color: #caff3e; }
+.naga-plan-detail {
+  background: radial-gradient(ellipse at 100% 0%, rgba(202,255,62,.09), transparent 36%), #141a11;
+  border-color: rgba(202,255,62,.2);
+  box-shadow: 0 32px 90px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.045);
+}
+.naga-plan-detail dl { background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.07); }
+.naga-plan-detail a { min-height: 50px; padding-inline: 1.7rem; }
+.naga-plan-detail a:hover { box-shadow: 0 12px 36px rgba(202,255,62,.24); }
+.naga-pricing .inline-flex.shrink-0 { border-color: rgba(255,255,255,.13); background: rgba(255,255,255,.04); }
+@media (max-width: 1023px) { .naga-plan-choice { min-height: 125px; } }
+@media (max-width: 639px) {
+  .naga-pricing { padding-top: 5rem; padding-bottom: 5rem; }
+  .naga-plan-choice { min-height: 110px; }
+  .naga-plan-detail { border-radius: 1.4rem; padding: 1.25rem; }
+}
