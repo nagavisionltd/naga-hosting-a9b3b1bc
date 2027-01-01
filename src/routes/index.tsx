@@ -18,7 +18,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Reveal } from "@/components/site/Reveal";
-import { SignalCanvas } from "@/components/site/SignalCanvas";
 import { PLANS } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import fibre from "@/assets/fibre.jpg";
@@ -91,7 +90,6 @@ function Hero() {
     <section id="top" className="naga-hero relative isolate overflow-hidden text-white">
       <div className="naga-hero-grid absolute inset-0" aria-hidden="true" />
       <div className="naga-hero-glow absolute -right-40 top-10 h-[34rem] w-[34rem] rounded-full" aria-hidden="true" />
-      <SignalCanvas className="signal-canvas-hero opacity-30" />
       <div className="relative mx-auto grid min-h-[min(850px,calc(100svh-4rem))] max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:py-28">
         <div className="relative z-10 max-w-3xl">
           <Reveal>
