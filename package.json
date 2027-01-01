@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "build:worker-preview": "CF_WORKER_PREVIEW=1 vite build"
+    "build:worker-preview": "CF_WORKER_PREVIEW=1 vite build --mode production"
   },
   "overrides": {
     "rolldown": "1.2.1"
