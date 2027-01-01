@@ -273,7 +273,7 @@ function Pricing() {
             >
               {item.highlight && (
                 <span className="text-[0.58rem] font-bold tracking-[0.14em] text-flame uppercase">
-                  Most chosen
+                  Recommended
                 </span>
               )}
               <div className="mt-1 flex items-end justify-between gap-3">
@@ -694,7 +694,6 @@ function Landing() {
         <Handover />
         <Pricing />
         <Faq />
-        <HandbookBanner />
         <FinalCta />
       </main>
       <Footer />
