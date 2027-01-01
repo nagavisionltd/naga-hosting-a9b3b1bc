@@ -86,65 +86,71 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="top" className="naga-hero relative isolate overflow-hidden text-white">
-      <div className="naga-hero-grid absolute inset-0" aria-hidden="true" />
-      <div className="naga-hero-glow absolute -right-40 top-10 h-[34rem] w-[34rem] rounded-full" aria-hidden="true" />
-      <div className="relative mx-auto grid min-h-[min(850px,calc(100svh-4rem))] max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:py-28">
+    <section id="top" className="naga-light-hero relative isolate overflow-hidden bg-[#f7f8f3] text-[#11140f]">
+      <div className="naga-hero-grain absolute inset-0 pointer-events-none" aria-hidden="true" />
+      <div className="relative mx-auto grid min-h-[min(820px,calc(100svh-4rem))] max-w-[1500px] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-6 lg:py-24">
         <div className="relative z-10 max-w-3xl">
           <Reveal>
-            <p className="naga-kicker mb-7 inline-flex items-center gap-3 text-xs font-bold uppercase">
-              <span className="h-2 w-2 rounded-full bg-[var(--flame)] shadow-[0_0_18px_var(--flame)]" />
-              Naga Host · Hosting without the handcuffs
+            <p className="mb-8 inline-flex items-center gap-3 text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-[#526044]">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#b6ef36]" />
+              NagaVision presents · Naga Host
             </p>
-            <h1 className="max-w-3xl text-[clamp(3.6rem,7.2vw,7.2rem)] leading-[0.86] font-extrabold tracking-[-0.075em]">
-              Your website.
+            <h1 className="max-w-[12ch] font-display text-[clamp(3.8rem,7.2vw,7.6rem)] leading-[0.82] font-extrabold tracking-[-0.085em]">
+              YOUR SITE.
               <br />
-              Your space.
+              <span className="text-[#7da91d]">YOUR</span> RULES.
               <br />
-              <span className="text-spectrum">Your rules.</span>
+              <span className="text-[#a8b0a0]">NO LIMITS.</span>
             </h1>
           </Reveal>
-          <Reveal delay={100} className="mt-8 max-w-xl">
-            <p className="text-base leading-relaxed text-white/70 sm:text-lg">
-              Serious hosting for people building something. Fast NVMe storage, full cPanel control,
-              free migration and a human team when you need us.
+          <Reveal delay={120} className="mt-8 max-w-xl">
+            <p className="text-base leading-relaxed text-[#53594f] sm:text-lg">
+              The space to build, grow and take control. Fast NVMe hosting, full cPanel access and a real team behind you.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#plans" className="naga-cta group inline-flex items-center gap-3 rounded-full px-7 py-4 text-sm font-bold">
-                Explore hosting <MoveRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              <a href="#plans" className="naga-light-cta group inline-flex items-center gap-3 rounded-full px-7 py-4 text-sm font-extrabold">
+                Find your hosting <MoveRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </a>
-              <a href="#plans" className="text-sm font-semibold text-white/65 underline-offset-8 transition-colors hover:text-white hover:underline">
-                Explore the plans
-              </a>
+              <span className="text-sm font-semibold text-[#73796e]">From £10 / month</span>
             </div>
-            <p className="mt-4 text-xs font-semibold tracking-wide text-white/55">Plans from <span className="font-bold text-[#caff3e]">£10/month</span> · No setup fee</p>
-            <div className="mt-9 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-xs font-semibold uppercase tracking-[0.14em] text-white/50">
-              <span>NVMe storage</span>
-              <span>Full cPanel access</span>
+            <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#d9ded2] pt-6 text-[0.62rem] font-extrabold uppercase tracking-[0.16em] text-[#747b6d]">
+              <span>NVMe performance</span>
+              <span>Full cPanel control</span>
               <span>Free migration</span>
             </div>
           </Reveal>
         </div>
-        <Reveal delay={180} className="relative z-10 mx-auto w-full max-w-[620px] lg:ml-auto">
-          <div className="naga-hero-art relative overflow-hidden rounded-[2rem]">
-            <img src="https://images.pexels.com/photos/37730212/pexels-photo-37730212.jpeg?cs=srgb&dl=pexels-cookiecutter-37730212.jpg&fm=jpg" alt="Server racks in a data centre with illuminated status lights" fetchPriority="high" className="aspect-[4/5] w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#080b08]/75 via-transparent to-white/5" />
-            <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 sm:inset-x-7 sm:bottom-7">
-              <div>
-                <p className="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[#caff3e]">Built for what’s next</p>
-                <p className="mt-2 max-w-[16rem] text-xl font-bold leading-tight text-white sm:text-2xl">The foundations behind your next big thing.</p>
+        <Reveal delay={180} className="relative z-10 mx-auto w-full max-w-[760px] lg:ml-auto">
+          <div className="naga-hero-stage relative min-h-[480px] overflow-hidden rounded-[2rem] sm:min-h-[590px]">
+            <div className="naga-stage-grid absolute inset-0" aria-hidden="true" />
+            <div className="naga-stage-halo absolute left-1/2 top-1/2 h-[25rem] w-[25rem] -translate-x-1/2 -translate-y-1/2 rounded-full" aria-hidden="true" />
+            <div className="naga-stage-orbit naga-stage-orbit-one" aria-hidden="true" />
+            <div className="naga-stage-orbit naga-stage-orbit-two" aria-hidden="true" />
+            <div className="naga-stage-core absolute left-1/2 top-1/2 z-10 flex h-40 w-40 -translate-x-1/2 -translate-y-1/2 items-center justify-center sm:h-52 sm:w-52">
+              <div className="naga-core-inner flex h-[76%] w-[76%] items-center justify-center">
+                <span className="font-display text-5xl font-black tracking-[-0.12em] text-[#10150b] sm:text-6xl">N.</span>
               </div>
-              <span className="hidden rounded-full border border-white/25 bg-black/25 px-4 py-2 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md sm:inline-flex">Naga infrastructure</span>
             </div>
-          </div>
-          <div className="naga-orbit-note absolute -left-5 top-12 hidden rounded-2xl border border-white/15 bg-[#11170f]/90 px-5 py-4 shadow-2xl backdrop-blur-xl sm:block">
-            <span className="block text-[0.58rem] font-bold uppercase tracking-[0.18em] text-white/45">Your control</span>
-            <span className="mt-1 block text-sm font-bold text-white">Your files. Your data.</span>
+            <div className="naga-float-window naga-window-one">
+              <span className="naga-window-dots">● ● ●</span><span className="naga-window-title">YOUR WEBSITE</span>
+              <div className="naga-window-image" /><div className="naga-window-lines"><i /><i /><i /></div>
+            </div>
+            <div className="naga-float-window naga-window-two">
+              <span className="naga-window-dots">● ● ●</span><span className="naga-window-title">CONTROL PANEL</span>
+              <div className="naga-window-meter"><i /><i /><i /></div><strong>100%</strong><small>YOUR SPACE</small>
+            </div>
+            <div className="naga-float-window naga-window-three">
+              <span className="naga-window-title">READY TO GROW</span><div className="naga-window-chart"><i /><i /><i /><i /><i /><i /></div>
+            </div>
+            <div className="naga-stage-label absolute bottom-6 left-6 right-6 z-20 flex items-end justify-between gap-4 sm:bottom-8 sm:left-8 sm:right-8">
+              <div><p className="text-[0.6rem] font-extrabold uppercase tracking-[0.2em] text-[#caff3e]">Built by NagaVision</p><p className="mt-2 max-w-[17rem] text-xl font-bold leading-tight text-white sm:text-2xl">A stronger foundation for whatever comes next.</p></div>
+              <span className="hidden rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[0.58rem] font-bold uppercase tracking-[0.15em] text-white/75 backdrop-blur sm:inline-flex">HOSTING / 001</span>
+            </div>
           </div>
         </Reveal>
       </div>
-      <div className="naga-hero-foot relative z-10 mx-auto flex max-w-7xl items-center justify-between border-t border-white/10 px-5 py-4 text-[0.6rem] font-bold uppercase tracking-[0.18em] text-white/35 sm:px-8">
-        <span>Making digital space work harder</span><span>01 / Hosting</span>
+      <div className="mx-auto flex max-w-[1500px] items-center justify-between border-t border-[#d9ded2] px-5 py-4 text-[0.6rem] font-extrabold uppercase tracking-[0.18em] text-[#8a9083] sm:px-8">
+        <span>Making digital space work harder</span><span>01 / Naga Host</span>
       </div>
     </section>
   );
