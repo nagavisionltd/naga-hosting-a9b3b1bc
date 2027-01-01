@@ -20,4 +20,4 @@ The normal build keeps TanStack Start's SPA shell for the cPanel/static hosting 
 
 ## Brand direction
 
-Naga Host uses a predominantly light editorial foundation with deep charcoal feature sections and a restrained electric-lime accent. Use ambitious art direction, bespoke visual compositions, confident typography and purposeful GSAP motion. Avoid generic hosting-template layouts and stock server-rack hero photography.
+Naga Host uses a cinematic dark lead and feature sections, balanced with light editorial pricing and FAQ sections. The palette combines midnight blue, deep teal, atmospheric image/video and a restrained electric-lime signature. Use ambitious art direction, bespoke visual compositions, confident typography and purposeful GSAP / Three.js motion. Keep customer routes image-led and checkout clear. Avoid generic hosting-template layouts and stock server-rack hero photography.
