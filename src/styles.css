@@ -517,3 +517,7 @@ section.bg-foreground .border-background\/15 { border-color: rgba(16,21,12,.18) 
   html { scroll-behavior: auto; }
   .naga-hero-art img, .naga-cta { transition: none; }
 }
+
+.naga-handbook { background: #0b0f0a !important; }
+.naga-handbook > div { border-color: rgba(255,255,255,.1); }
+.naga-handbook a { border-color: rgba(255,255,255,.14); }
