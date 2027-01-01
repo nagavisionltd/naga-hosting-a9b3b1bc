@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "build:worker-preview": "CF_WORKER_PREVIEW=1 vite build --mode production"
+    "build:worker-preview": "CF_WORKER_PREVIEW=1 vite build --mode production && node -e \"const fs=require('node:fs'); const p='.output/server/wrangler.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c.previews={}; fs.writeFileSync(p,JSON.stringify(c,null,2));\""
   },
   "overrides": {
     "rolldown": "1.2.1"
