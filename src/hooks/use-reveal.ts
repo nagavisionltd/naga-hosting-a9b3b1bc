@@ -12,6 +12,9 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.
       setVisible(true);
       return;
     }
+    // Failsafe: never leave content invisible. If the observer hasn't fired
+    // within 1.5s (hidden window, throttling, observer glitches), reveal anyway.
+    const failsafe = window.setTimeout(() => setVisible(true), 1500);
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -24,7 +27,10 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.
       { threshold, rootMargin: "0px 0px -8% 0px" },
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      window.clearTimeout(failsafe);
+      io.disconnect();
+    };
   }, [threshold]);
 
   return { ref, visible };

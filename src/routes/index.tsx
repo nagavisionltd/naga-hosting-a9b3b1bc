@@ -9,9 +9,7 @@ import {
   LifeBuoy,
   Lock,
   MoveRight,
-  ShieldCheck,
   Zap,
-  Sparkles,
 } from "lucide-react";
 import {
   Accordion,
@@ -23,9 +21,17 @@ import { Reveal } from "@/components/site/Reveal";
 import { SignalCanvas } from "@/components/site/SignalCanvas";
 import { PLANS } from "@/lib/plans";
 import { cn } from "@/lib/utils";
-import heroSlab from "@/assets/hero-slab.jpg";
 import ribbon from "@/assets/ribbon.jpg";
 import fibre from "@/assets/fibre.jpg";
+
+const BENTO_ART = {
+  command: "/images/bento/cpanel-command.png",
+  ownership: "/images/bento/ownership-vault.svg",
+  launch: "/images/bento/instant-launch.png",
+  resilience: "/images/bento/resilience-ring.svg",
+  orbit: "/images/bento/nagavision-orbit.svg",
+  handbook: "/images/bento/free-handbook.png",
+};
 
 const HANDBOOK_URL = "/Orchestrating_Digital_Worlds.pdf";
 
@@ -74,9 +80,6 @@ function Nav() {
           <a href="#plans" className="transition-colors hover:text-foreground">
             Plans
           </a>
-          <a href="#compare" className="transition-colors hover:text-foreground">
-            Compare
-          </a>
           <a href="#handover" className="transition-colors hover:text-foreground">
             How it works
           </a>
@@ -101,146 +104,60 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden">
-      <div
-        aria-hidden
-        className="bg-spectrum pointer-events-none absolute -top-40 left-1/2 h-[38rem] w-[70rem] -translate-x-1/2 rounded-full opacity-[0.18] blur-[120px]"
-      />
-      <div className="relative mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8 sm:pt-24">
-        <div
-          aria-hidden
-          className="hero-vector pointer-events-none absolute inset-0 overflow-hidden"
-        >
-          <svg
-            viewBox="0 0 900 520"
-            className="h-full w-full"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              className="hero-path"
-              d="M410 440C490 370 420 280 520 230C620 180 700 250 790 110"
-            />
-            <path
-              className="hero-path hero-path-secondary"
-              d="M500 490C585 410 520 330 630 270C720 220 790 250 860 170"
-            />
-            <circle className="hero-orbit" cx="600" cy="245" r="118" />
-            <circle className="hero-node hero-node-one" cx="520" cy="230" r="8" />
-            <circle className="hero-node hero-node-two" cx="790" cy="110" r="6" />
-            <circle className="hero-node hero-node-three" cx="630" cy="270" r="5" />
-          </svg>
-        </div>
-        <SignalCanvas className="signal-canvas-hero" />
-        <Reveal className="relative z-10 max-w-4xl">
-          <h1 className="mt-7 text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.92] font-extrabold">
-            Hosting built for
-            <br />
-            <span className="text-spectrum">founders, creators</span>
-            <br />
-            &amp; businesses.
-          </h1>
-        </Reveal>
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
-          <Reveal delay={120}>
-            <p className="max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Choose your plan, pay securely, and get full cPanel access by email. You control your
-              files, your data, and your self-hosted WordPress site.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                to="/checkout"
-                search={{ plan: "studio" }}
-                className="bg-spectrum group inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-base font-semibold text-flame-foreground shadow-float transition-transform hover:scale-[1.02]"
-              >
-                Choose your plan
-                <MoveRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <a
-                href="#plans"
-                className="text-sm font-semibold text-muted-foreground underline-offset-8 transition-colors hover:text-foreground hover:underline"
-              >
-                See the three packages
-              </a>
-            </div>
-            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-7">
-              {[
-                ["99.99%", "uptime, 12-mo rolling"],
-                ["189 ms", "median TTFB, UK"],
-                ["< 60 s", "to cPanel handover"],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt className="font-display text-2xl font-bold sm:text-3xl">{k}</dt>
-                  <dd className="mt-1 text-xs leading-snug text-muted-foreground">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-          <Reveal delay={220} className="relative">
-            <div className="hero-image group relative overflow-hidden rounded-[2rem] bg-sand shadow-float">
-              <img
-                src={heroSlab}
-                alt="Illuminated NVMe server slab floating in a bright studio"
-                width={1600}
-                height={1200}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
-              />
-            </div>
-            <div className="floaty absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl border border-border bg-card/90 px-5 py-4 shadow-lift backdrop-blur-md sm:-left-10">
-              <KeyRound className="h-5 w-5 text-flame" />
-              <div>
-                <p className="text-sm font-semibold">cPanel credentials sent</p>
-                <p className="text-xs text-muted-foreground">
-                  Account ready · credentials by email
-                </p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </div>
-      <Marquee />
-    </section>
-  );
-}
+    <section id="top" className="relative isolate overflow-hidden bg-slate-950 text-white">
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        className="absolute inset-0 -z-30 h-full w-full object-cover"
+      >
+        <source src="/images/hero/naga-robot-monolith.mp4" type="video/mp4" />
+      </video>
+      <div className="absolute inset-0 -z-20 bg-[linear-gradient(110deg,rgba(2,6,23,0.86)_0%,rgba(2,6,23,0.67)_48%,rgba(2,6,23,0.43)_100%)]" />
+      <div className="absolute inset-0 -z-20 bg-[linear-gradient(0deg,rgba(2,6,23,0.74)_0%,rgba(2,6,23,0.08)_58%,rgba(2,6,23,0.32)_100%)]" />
+      <SignalCanvas className="signal-canvas-hero opacity-45" />
 
-function HandbookBanner() {
-  return (
-    <section className="px-5 pb-16 sm:px-8 sm:pb-24">
-      <Reveal>
-        <div className="handbook-banner relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-foreground px-6 py-12 text-center text-background shadow-float sm:px-12 sm:py-16">
-          <div
-            aria-hidden
-            className="handbook-grid pointer-events-none absolute inset-0 opacity-40"
-          />
-          <div
-            aria-hidden
-            className="handbook-glow pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-spectrum opacity-30 blur-3xl"
-          />
-          <div className="relative z-10 mx-auto max-w-3xl">
-            <p className="text-xs font-semibold tracking-[0.28em] text-background/60 uppercase">
-              Free handbook
-            </p>
-            <h2 className="mt-5 text-[clamp(2.25rem,6vw,4.75rem)] leading-[0.96] font-extrabold">
-              The Vibecoders Handbook
-            </h2>
-            <p className="mt-4 text-xl font-semibold text-spectrum sm:text-2xl">
-              Orchestrating Digital Worlds
-            </p>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-background/70 sm:text-lg">
-              A practical guide to turning ideas, tools, and AI into digital experiences people can
-              use.
-            </p>
-            <a
-              href={HANDBOOK_URL}
-              download="The_Vibecoders_Handbook_Orchestrating_Digital_Worlds.pdf"
-              className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-background px-6 py-3.5 text-sm font-bold text-foreground transition-transform hover:scale-[1.03] active:scale-[0.98]"
-            >
-              Download the free PDF
-              <Download className="h-4 w-4" />
-            </a>
+      <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl items-center justify-center px-5 py-32 text-center sm:px-8 lg:min-h-[calc(100vh-4rem)] lg:py-[9rem]">
+        <div className="w-full">
+          <div className="relative z-10 mx-auto max-w-5xl">
+            <Reveal className="mx-auto max-w-5xl">
+              <h1 className="mt-3 text-[clamp(3.1rem,7vw,6.4rem)] leading-[0.9] font-extrabold tracking-[-0.055em]">
+                Hosting built for
+                <br />
+                <span className="text-spectrum">founders, creators</span>
+                <br />
+                &amp; businesses.
+              </h1>
+            </Reveal>
+
+            <Reveal delay={120} className="mt-6 flex flex-col items-center">
+              <p className="max-w-2xl text-base leading-relaxed text-slate-100 sm:text-lg">
+                Choose your plan, pay securely, and get full cPanel access by email. You control
+                your files, your data, and your self-hosted WordPress site.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+                <Link
+                  to="/checkout"
+                  search={{ plan: "studio" }}
+                  className="bg-spectrum group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-flame-foreground shadow-float transition-transform hover:scale-[1.02]"
+                >
+                  Choose your plan
+                  <MoveRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </Link>
+                <a
+                  href="#plans"
+                  className="text-sm font-semibold text-slate-100 underline-offset-8 transition-colors hover:text-white hover:underline"
+                >
+                  See the three packages
+                </a>
+              </div>
+            </Reveal>
           </div>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }
@@ -262,134 +179,74 @@ function Marquee() {
   );
 }
 
-function Benefits() {
-  const items = [
-    {
-      icon: KeyRound,
-      title: "Full cPanel access",
-      body: "Manage your hosting account, domains, email, databases, files, and backups from one familiar control panel.",
-    },
-    {
-      icon: Lock,
-      title: "Your files and data",
-      body: "Your site stays under your control. Use File Manager, FTP, SSH, cron, and phpMyAdmin where your plan supports them.",
-    },
-    {
-      icon: Zap,
-      title: "One-click installs",
-      body: "Install WordPress and other supported applications without building the setup from scratch.",
-    },
-    {
-      icon: ShieldCheck,
-      title: "Email, backups, and SSL",
-      body: "Professional email allowances, automated backups, and SSL are included according to the package you choose.",
-    },
-    {
-      icon: Sparkles,
-      title: "NagaVision tools",
-      body: "Hosting customers get access to upcoming NagaVision AI tools and web apps at no extra charge.",
-    },
-  ];
+function CardInner({
+  it,
+  isLink = false,
+}: {
+  it: {
+    icon: typeof KeyRound;
+    image: string;
+    title: string;
+    eyebrow: string;
+    body: string;
+    href?: string;
+    download?: string;
+  };
+  isLink?: boolean;
+}) {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <Reveal className="max-w-3xl">
-        <h2 className="text-[clamp(2rem,5vw,3.75rem)] leading-[1.02] font-bold">
-          Everything the cheap hosts charge extra for,{" "}
-          <span className="text-spectrum">standard.</span>
-        </h2>
-        <p className="mt-5 text-lg font-semibold text-muted-foreground sm:text-xl">
-          Simple hosting. <span className="text-foreground">Full control.</span>
-        </p>
-      </Reveal>
-      <div className="mt-14 grid gap-6 md:grid-cols-2">
-        {items.map((it, i) => (
-          <Reveal key={it.title} delay={i * 90}>
-            <article className="group h-full rounded-[1.75rem] border border-border bg-card p-8 transition-all hover:-translate-y-1 hover:shadow-lift sm:p-10">
-              <it.icon className="h-7 w-7 text-flame" />
-              <h3 className="mt-6 text-2xl font-bold">{it.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{it.body}</p>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
+    <>
+      <img
+        src={it.image}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,rgba(2,6,23,0.32)_0%,rgba(2,6,23,0.1)_46%,rgba(2,6,23,0.78)_100%)]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_92%_8%,rgba(255,255,255,0.22),transparent_32%)]" />
 
-function Infrastructure() {
-  const rows: [string, string, string][] = [
-    ["Full cPanel account", "Included", "Often restricted"],
-    ["Storage", "NVMe", "Shared / capped"],
-    ["Migration", "Included", "DIY or extra fee"],
-    ["Backups", "Daily → hourly", "Weekly / paid restore"],
-    ["SSL", "Included and renewed", "May renew separately"],
-    ["Renewal", "Same price", "Intro rate may rise"],
-  ];
-  return (
-    <section id="compare" className="bg-sand py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Reveal className="mx-auto max-w-4xl text-center">
-          <p className="text-xs font-semibold tracking-[0.24em] text-muted-foreground uppercase">
-            The infrastructure behind your site
-          </p>
-          <h2 className="mt-5 text-[clamp(2.3rem,6vw,5rem)] leading-[0.98] font-extrabold">
-            London, Manchester, and <span className="text-spectrum">34 edge cities</span> in
-            between.
-          </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            UK NVMe hosting with full cPanel access, practical migration help, and the tools to keep
-            control of your files, data, and WordPress site.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm font-semibold text-foreground">
-            {["UK NVMe", "10 Gbit uplinks", "Full cPanel", "Free migration"].map((item) => (
-              <span
-                key={item}
-                className="rounded-full border border-border bg-background px-4 py-2"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-        </Reveal>
-        <Reveal
-          delay={120}
-          className="mx-auto mt-14 max-w-5xl overflow-hidden rounded-[2rem] bg-card shadow-float"
-        >
-          <div className="grid grid-cols-[1.35fr_1fr_1fr] gap-4 border-b border-border px-5 py-4 text-[0.68rem] font-bold tracking-[0.14em] uppercase sm:px-8">
-            <span className="text-muted-foreground">What you get</span>
-            <span className="text-spectrum">Naga Host</span>
-            <span className="text-muted-foreground">Typical host</span>
-          </div>
-          {rows.map(([label, ours, theirs]) => (
-            <div
-              key={label}
-              className="grid grid-cols-[1.35fr_1fr_1fr] items-start gap-4 border-b border-border/60 px-5 py-4 text-sm last:border-0 sm:px-8"
-            >
-              <span className="font-semibold">{label}</span>
-              <span>{ours}</span>
-              <span className="text-muted-foreground">{theirs}</span>
-            </div>
-          ))}
-        </Reveal>
+      <div className="mt-auto max-w-xl">
+        <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/25 bg-white/10 backdrop-blur-md">
+          <it.icon className="h-4 w-4 text-cyan-100" />
+        </div>
+        <p className="mt-3 text-[0.6rem] font-bold tracking-[0.16em] text-cyan-100/80 uppercase">
+          {it.eyebrow}
+        </p>
+        <h3 className="mt-1.5 text-lg font-bold tracking-tight sm:text-xl">{it.title}</h3>
+        <p className="mt-2 max-w-lg text-xs leading-relaxed text-slate-100/80 sm:text-sm">
+          {it.body}
+        </p>
+        {isLink && (
+          <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-md transition-transform group-hover:scale-[1.03]">
+            Get the PDF <Download className="h-3 w-3" />
+          </span>
+        )}
       </div>
-    </section>
+    </>
   );
 }
 
 function Pricing() {
   const [annual, setAnnual] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState(1);
+  const plan = PLANS[selectedPlan] ?? PLANS[1];
+
   return (
-    <section id="plans" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <Reveal className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+    <section
+      id="plans"
+      className="mx-auto flex max-w-7xl flex-col justify-center px-5 py-40 sm:px-8 lg:py-[9rem]"
+    >
+      <Reveal className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.24em] text-muted-foreground uppercase">
             Packages
           </p>
-          <h2 className="mt-5 text-[clamp(2rem,5vw,3.75rem)] leading-[1.02] font-bold">
+          <h2 className="mt-3 text-[clamp(1.8rem,3.8vw,3.25rem)] leading-[1.02] font-bold">
             Three sizes. One <span className="text-spectrum">very good</span> platform.
           </h2>
         </div>
-        <div className="inline-flex shrink-0 items-center rounded-full border border-border bg-card p-1 text-sm font-semibold">
+        <div className="inline-flex shrink-0 items-center rounded-full border border-border bg-card p-1 text-xs font-semibold sm:text-sm">
           {[
             ["Monthly", false],
             ["Annual · save 20%", true],
@@ -398,7 +255,7 @@ function Pricing() {
               key={String(label)}
               onClick={() => setAnnual(val as boolean)}
               className={cn(
-                "rounded-full px-5 py-2 transition-all",
+                "rounded-full px-4 py-2 transition-all",
                 annual === val
                   ? "bg-spectrum text-flame-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -410,66 +267,88 @@ function Pricing() {
         </div>
       </Reveal>
 
-      <div className="mt-14 grid gap-6 lg:grid-cols-3">
-        {PLANS.map((plan, i) => (
-          <Reveal key={plan.id} delay={i * 100}>
-            <article
+      <div className="mt-7 grid gap-5 lg:grid-cols-[0.78fr_1.22fr] lg:items-stretch">
+        <Reveal className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+          {PLANS.map((item, i) => (
+            <button
+              key={item.id}
+              onClick={() => setSelectedPlan(i)}
               className={cn(
-                "relative flex h-full flex-col rounded-[1.75rem] border p-8 transition-all hover:-translate-y-1 sm:p-10",
-                plan.highlight
-                  ? "border-transparent bg-card shadow-float ring-2 ring-flame/40"
-                  : "border-border bg-card hover:shadow-lift",
+                "relative rounded-2xl border p-4 text-left transition-all lg:p-5",
+                i === selectedPlan
+                  ? "border-flame/50 bg-card shadow-lift ring-1 ring-flame/30"
+                  : "border-border bg-card/50 hover:bg-card",
               )}
             >
-              {plan.highlight && (
-                <span className="bg-spectrum absolute -top-3 left-8 rounded-full px-3 py-1 text-[0.7rem] font-bold tracking-[0.12em] text-flame-foreground uppercase">
+              {item.highlight && (
+                <span className="text-[0.58rem] font-bold tracking-[0.14em] text-flame uppercase">
                   Most chosen
                 </span>
               )}
-              <h3 className="font-display text-2xl font-bold">{plan.name}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{plan.tagline}</p>
-              <div className="mt-8 flex items-end gap-1.5">
-                <span className="font-display text-5xl font-extrabold tracking-tight">
+              <div className="mt-1 flex items-end justify-between gap-3">
+                <div>
+                  <p className="font-display text-lg font-bold">{item.name}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{item.tagline}</p>
+                </div>
+                <span className="font-display text-xl font-bold">
+                  £{(annual ? item.annual : item.monthly).toFixed(2)}
+                </span>
+              </div>
+            </button>
+          ))}
+        </Reveal>
+
+        <Reveal delay={120}>
+          <article className="relative flex h-full min-h-[25rem] flex-col overflow-hidden rounded-[2rem] border border-border bg-card p-6 shadow-float sm:p-8">
+            <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-spectrum opacity-15 blur-3xl" />
+            <div className="relative flex items-start justify-between gap-5">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.2em] text-flame uppercase">
+                  Selected package
+                </p>
+                <h3 className="mt-2 font-display text-3xl font-bold">{plan.name}</h3>
+                <p className="mt-2 max-w-xl text-sm text-muted-foreground">{plan.tagline}</p>
+              </div>
+              <div className="text-right">
+                <span className="font-display text-4xl font-extrabold">
                   £{(annual ? plan.annual : plan.monthly).toFixed(2)}
                 </span>
-                <span className="pb-2 text-sm text-muted-foreground">/mo</span>
+                <span className="text-sm text-muted-foreground">/mo</span>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {annual ? "billed yearly" : "billed monthly"}
+                </p>
               </div>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {annual ? "billed yearly · 30-day refund" : "billed monthly · cancel anytime"}
-              </p>
-              <dl className="mt-7 grid grid-cols-3 gap-3 rounded-2xl bg-sand p-4">
-                {plan.specs.map((s) => (
-                  <div key={s.label}>
-                    <dt className="text-[0.68rem] leading-tight text-muted-foreground">
-                      {s.label}
-                    </dt>
-                    <dd className="mt-1 text-sm font-bold">{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <ul className="mt-7 flex-1 space-y-3 text-sm">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-flame" />
-                    <span className="text-muted-foreground">{f}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                to="/checkout"
-                search={{ plan: plan.id }}
-                className={cn(
-                  "mt-9 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-transform hover:scale-[1.02]",
-                  plan.highlight
-                    ? "bg-spectrum text-flame-foreground shadow-lift"
-                    : "border border-foreground/15 bg-foreground text-background",
-                )}
-              >
-                Choose {plan.name} <ArrowRight className="h-4 w-4" />
-              </Link>
-            </article>
-          </Reveal>
-        ))}
+            </div>
+
+            <dl className="relative mt-6 grid grid-cols-3 gap-3 rounded-2xl bg-sand p-4">
+              {plan.specs.map((spec) => (
+                <div key={spec.label}>
+                  <dt className="text-[0.62rem] leading-tight text-muted-foreground">
+                    {spec.label}
+                  </dt>
+                  <dd className="mt-1 text-sm font-bold">{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="relative mt-6 grid gap-x-5 gap-y-2 sm:grid-cols-2">
+              {plan.features.map((feature) => (
+                <div key={feature} className="flex items-start gap-2 text-sm">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-flame" />
+                  <span className="text-muted-foreground">{feature}</span>
+                </div>
+              ))}
+            </div>
+
+            <Link
+              to="/checkout"
+              search={{ plan: plan.id }}
+              className="bg-spectrum relative mt-auto inline-flex items-center justify-center gap-2 self-start rounded-full px-6 py-3 text-sm font-semibold text-flame-foreground shadow-lift transition-transform hover:scale-[1.02]"
+            >
+              Choose {plan.name} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </article>
+        </Reveal>
       </div>
     </section>
   );
@@ -499,32 +378,33 @@ function Handover() {
     },
   ];
   return (
-    <section id="handover" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+    <section
+      id="handover"
+      className="mx-auto flex max-w-7xl items-center px-5 py-40 sm:px-8 lg:py-[9rem]"
+    >
+      <div className="grid w-full gap-7 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-10">
         <Reveal>
           <p className="text-xs font-semibold tracking-[0.24em] text-muted-foreground uppercase">
             After payment
           </p>
-          <h2 className="mt-5 text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.03] font-bold">
+          <h2 className="mt-3 text-[clamp(1.8rem,3.8vw,3.25rem)] leading-[1.03] font-bold">
             You get the whole <span className="text-spectrum">cPanel</span>, not a watered-down
             panel.
           </h2>
-          <ol className="mt-10 space-y-8">
+          <ol className="mt-6 grid gap-4 sm:grid-cols-2">
             {steps.map((s, i) => (
               <Reveal as="li" key={s.n} delay={i * 80}>
-                <div className="flex gap-5">
-                  <span className="font-display text-sm font-bold text-flame">{s.n}</span>
-                  <div>
-                    <h3 className="text-xl font-bold">{s.t}</h3>
-                    <p className="mt-2 max-w-md leading-relaxed text-muted-foreground">{s.b}</p>
-                  </div>
+                <div className="h-full rounded-2xl border border-border bg-card p-4">
+                  <span className="font-display text-xs font-bold text-flame">{s.n}</span>
+                  <h3 className="mt-2 text-base font-bold">{s.t}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.b}</p>
                 </div>
               </Reveal>
             ))}
           </ol>
         </Reveal>
         <Reveal delay={140}>
-          <figure className="overflow-hidden rounded-[2rem] bg-sand shadow-float">
+          <figure className="mx-auto max-w-md overflow-hidden rounded-[2rem] bg-sand shadow-float lg:max-w-none">
             <img
               src={ribbon}
               alt="Glossy gradient ribbon sculpture in coral, magenta and blue"
@@ -541,6 +421,7 @@ function Handover() {
 }
 
 function RealitySprint() {
+  const [selectedOffer, setSelectedOffer] = useState(0);
   const offers = [
     {
       label: "01 · The Reality Sprint",
@@ -579,62 +460,80 @@ function RealitySprint() {
       ],
     },
   ];
+  const offer = offers[selectedOffer] ?? offers[0]!;
 
   return (
-    <section id="reality-sprint" className="bg-foreground py-24 text-background sm:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section
+      id="reality-sprint"
+      className="flex items-center bg-foreground py-40 text-background lg:py-[9rem]"
+    >
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <Reveal className="max-w-3xl">
           <p className="text-xs font-semibold tracking-[0.24em] text-background/60 uppercase">
             More than hosting
           </p>
-          <h2 className="mt-5 text-[clamp(2.25rem,5vw,4.5rem)] leading-[0.98] font-bold">
+          <h2 className="mt-3 text-[clamp(1.9rem,4vw,3.5rem)] leading-[0.98] font-bold">
             When your site needs a next version, <span className="text-spectrum">build it.</span>
           </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-background/70">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-background/70 sm:text-lg">
             Naga Host keeps your website and data under your control. When the next move is bigger
-            than hosting, NagaVision’s Reality Sprint turns the idea into a working website, MVP, AI
-            prototype, or launch plan.
+            than hosting, NagaVision turns the idea into something working.
           </p>
         </Reveal>
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
-          {offers.map((offer, i) => (
-            <Reveal key={offer.label} delay={i * 90}>
-              <article className="flex h-full flex-col rounded-[1.75rem] border border-background/15 bg-background/5 p-7 transition-all hover:-translate-y-1 hover:bg-background/10 sm:p-8">
-                <p className="text-xs font-semibold tracking-[0.18em] text-flame uppercase">
-                  {offer.label}
+
+        <div className="mt-7 grid gap-5 lg:grid-cols-[0.72fr_1.28fr]">
+          <Reveal className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+            {offers.map((item, i) => (
+              <button
+                key={item.label}
+                onClick={() => setSelectedOffer(i)}
+                className={cn(
+                  "rounded-2xl border p-4 text-left transition-all",
+                  i === selectedOffer
+                    ? "border-flame/60 bg-background/12 shadow-lift"
+                    : "border-background/15 bg-background/5 hover:bg-background/10",
+                )}
+              >
+                <p className="text-[0.62rem] font-semibold tracking-[0.16em] text-flame uppercase">
+                  {item.label}
                 </p>
-                <h3 className="mt-6 text-2xl font-bold">{offer.title}</h3>
-                <p className="mt-3 font-display text-lg text-background/90">{offer.price}</p>
-                <p className="mt-5 text-sm leading-relaxed text-background/65">{offer.body}</p>
-                <ul className="mt-7 flex-1 space-y-3 text-sm text-background/80">
-                  {offer.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-flame" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-          ))}
+                <p className="mt-1.5 text-base font-bold">{item.title}</p>
+                <p className="mt-1 text-xs text-background/60">{item.price}</p>
+              </button>
+            ))}
+          </Reveal>
+
+          <Reveal delay={120}>
+            <article className="flex min-h-[24rem] flex-col rounded-[2rem] border border-background/15 bg-background/5 p-6 sm:p-8">
+              <p className="text-xs font-semibold tracking-[0.18em] text-flame uppercase">
+                {offer.label}
+              </p>
+              <div className="mt-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                <h3 className="text-3xl font-bold">{offer.title}</h3>
+                <p className="font-display text-lg text-background/90">{offer.price}</p>
+              </div>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-background/65">
+                {offer.body}
+              </p>
+              <ul className="mt-6 grid gap-2 sm:grid-cols-2 text-sm text-background/80">
+                {offer.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-flame" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="https://reality-sprint.lovable.app/"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-flame px-6 py-3 text-sm font-semibold text-flame-foreground transition-transform hover:scale-[1.02]"
+              >
+                Explore Reality Sprint <ArrowRight className="h-4 w-4" />
+              </a>
+            </article>
+          </Reveal>
         </div>
-        <Reveal
-          delay={180}
-          className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-background/15 pt-7 sm:flex-row sm:items-center"
-        >
-          <p className="max-w-xl text-sm leading-relaxed text-background/65">
-            Start with the hosting. If the next move is bigger than infrastructure, book the Reality
-            Sprint directly with the NagaVision team.
-          </p>
-          <a
-            href="https://reality-sprint.lovable.app/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-flame px-6 py-3 text-sm font-semibold text-flame-foreground transition-transform hover:scale-[1.02]"
-          >
-            Explore Reality Sprint <ArrowRight className="h-4 w-4" />
-          </a>
-        </Reveal>
       </div>
     </section>
   );
@@ -672,24 +571,31 @@ function Faq() {
     ],
   ];
   return (
-    <section id="faq" className="bg-sand py-24 sm:py-32">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
+    <section
+      id="faq"
+      className="flex min-h-screen items-center bg-sand py-32 lg:h-screen lg:min-h-0 lg:py-[7.5rem]"
+    >
+      <div className="mx-auto grid w-full max-w-6xl gap-7 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
         <Reveal>
-          <h2 className="text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.03] font-bold">
+          <p className="text-xs font-semibold tracking-[0.24em] text-muted-foreground uppercase">
+            FAQ
+          </p>
+          <h2 className="mt-3 text-[clamp(2.3rem,4.8vw,4.25rem)] leading-[1.03] font-bold">
             Questions, answered plainly.
           </h2>
-          <p className="mt-4 text-muted-foreground">
-            Still unsure? Our team replies in about three minutes, day or night.
+          <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Tap a question for the detail. Still unsure? Our team replies in about three minutes,
+            day or night.
           </p>
         </Reveal>
         <Reveal delay={100}>
-          <Accordion type="single" collapsible className="w-full">
+          <Accordion type="single" collapsible className="grid w-full gap-x-6 sm:grid-cols-2">
             {faqs.map(([q, a]) => (
               <AccordionItem key={q} value={q} className="border-border">
-                <AccordionTrigger className="text-left text-lg font-semibold hover:no-underline">
+                <AccordionTrigger className="py-4 text-left text-lg font-semibold hover:no-underline sm:text-xl">
                   {q}
                 </AccordionTrigger>
-                <AccordionContent className="text-base leading-relaxed text-muted-foreground">
+                <AccordionContent className="text-base leading-relaxed text-muted-foreground sm:text-lg">
                   {a}
                 </AccordionContent>
               </AccordionItem>
@@ -701,26 +607,68 @@ function Faq() {
   );
 }
 
+function HandbookBanner() {
+  return (
+    <section className="bg-[oklch(0.972_0.014_250)]">
+      <div className="mx-auto max-w-7xl px-5 py-40 sm:px-8 lg:py-[9rem]">
+        <Reveal>
+          <a
+            href={HANDBOOK_URL}
+            download="The_Vibecoders_Handbook_Orchestrating_Digital_Worlds.pdf"
+            className="group relative isolate flex flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-950 shadow-float transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_28px_80px_rgba(14,116,144,0.28)] md:flex-row md:items-stretch"
+          >
+            <div className="relative flex flex-1 flex-col justify-center gap-4 p-8 sm:p-12">
+              <p
+                className="text-[0.62rem] font-semibold tracking-[0.2em] uppercase"
+                style={{ color: "#67e8f9" }}
+              >
+                Free download
+              </p>
+              <h2 className="text-[clamp(1.9rem,4vw,3.2rem)] leading-[1.02] font-bold text-white">
+                The Vibecoders Handbook
+              </h2>
+              <p className="max-w-md text-base text-slate-300">
+                Orchestrating Digital Worlds — a practical guide to ideas, tools, and AI.
+              </p>
+              <span className="mt-2 inline-flex w-fit items-center gap-2 rounded-full bg-spectrum px-7 py-3.5 text-sm font-semibold text-flame-foreground shadow-lift transition-transform group-hover:scale-[1.03]">
+                Get the PDF <Download className="h-4 w-4" />
+              </span>
+            </div>
+            <div className="relative min-h-[16rem] flex-1 overflow-hidden">
+              <img
+                src={BENTO_ART.handbook}
+                alt="The Vibecoders Handbook"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/40 to-transparent max-md:bg-gradient-to-t" />
+            </div>
+          </a>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function FinalCta() {
   return (
-    <section className="relative overflow-hidden px-5 py-28 sm:px-8 sm:py-36">
+    <section className="relative flex min-h-screen items-center overflow-hidden px-5 py-32 sm:px-8 lg:h-screen lg:min-h-0 lg:py-[7.5rem]">
       <div
         aria-hidden
-        className="bg-spectrum pointer-events-none absolute inset-x-0 top-1/3 mx-auto h-[26rem] max-w-5xl rounded-full opacity-25 blur-[130px]"
+        className="bg-spectrum pointer-events-none absolute inset-x-0 top-1/3 mx-auto h-[22rem] max-w-5xl rounded-full opacity-25 blur-[130px]"
       />
       <Reveal className="relative mx-auto max-w-4xl text-center">
-        <h2 className="text-[clamp(2.4rem,7vw,5.5rem)] leading-[0.95] font-extrabold">
+        <h2 className="text-[clamp(2.9rem,7vw,5.75rem)] leading-[0.95] font-extrabold">
           Move your site to
           <br />
           <span className="text-spectrum">something better.</span>
         </h2>
-        <p className="mx-auto mt-7 max-w-xl text-lg text-muted-foreground">
+        <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground sm:text-xl">
           Thirty-day refund. Free migration. Your cPanel login in under a minute.
         </p>
         <Link
           to="/checkout"
           search={{ plan: "studio" }}
-          className="bg-spectrum group mt-10 inline-flex items-center gap-2.5 rounded-full px-9 py-4.5 text-base font-semibold text-flame-foreground shadow-float transition-transform hover:scale-[1.02]"
+          className="bg-spectrum group mt-7 inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-semibold text-flame-foreground shadow-float transition-transform hover:scale-[1.02]"
         >
           Choose your package
           <MoveRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -752,13 +700,11 @@ function Landing() {
       <Nav />
       <main>
         <Hero />
-        <Benefits />
         <Handover />
         <Pricing />
-        <HandbookBanner />
-        <Infrastructure />
         <RealitySprint />
         <Faq />
+        <HandbookBanner />
         <FinalCta />
       </main>
       <Footer />

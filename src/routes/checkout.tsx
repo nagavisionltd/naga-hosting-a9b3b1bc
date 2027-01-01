@@ -40,8 +40,34 @@ function Checkout() {
   const navigate = Route.useNavigate();
   const [step, setStep] = useState(0);
   const [annual, setAnnual] = useState(false);
+  const [domainMode, setDomainMode] = useState<"have" | "need" | null>(null);
+  const [domainQuery, setDomainQuery] = useState("");
+  const [searching, setSearching] = useState(false);
+  const [results, setResults] = useState<{ domain: string; price: number }[]>([]);
+  const [chosenDomain, setChosenDomain] = useState<{ domain: string; price: number } | null>(null);
+  const [haveDomain, setHaveDomain] = useState("");
   const plan = getPlan(planId);
   const price = annual ? plan.annual : plan.monthly;
+
+  async function searchDomains(q: string) {
+    if (q.trim().length < 3) return;
+    setSearching(true);
+    setResults([]);
+    try {
+      const r = await fetch(
+        `https://hosting.nagavision.uk/domain-search.php?q=${encodeURIComponent(q.trim())}`,
+      );
+      const data = await r.json();
+      setResults(data.results ?? []);
+    } catch {
+      setResults([]);
+    } finally {
+      setSearching(false);
+    }
+  }
+
+  const domainTotal = chosenDomain?.price ?? 0;
+  const dueToday = (annual ? price * 12 : price) + domainTotal;
 
   return (
     <div className="min-h-screen bg-sand text-foreground">
@@ -96,12 +122,105 @@ function Checkout() {
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field id="name" label="Full name" placeholder="Alex Marsden" />
                   <Field id="email" label="Email" placeholder="alex@studio.co.uk" type="email" />
-                  <Field
-                    id="domain"
-                    label="Domain to host"
-                    placeholder="studio.co.uk"
-                    className="sm:col-span-2"
-                  />
+
+                  {/* Domain chooser */}
+                  <div className="sm:col-span-2 space-y-3">
+                    <Label>Domain</Label>
+                    <div className="grid grid-cols-2 gap-3">
+                      {(
+                        [
+                          ["have", "I have a domain"],
+                          ["need", "I need a domain"],
+                        ] as const
+                      ).map(([mode, label]) => (
+                        <button
+                          key={mode}
+                          type="button"
+                          onClick={() => {
+                            setDomainMode(mode);
+                            setChosenDomain(null);
+                          }}
+                          className={cn(
+                            "rounded-xl border px-4 py-3 text-sm font-semibold transition-colors",
+                            domainMode === mode
+                              ? "border-flame/50 bg-sand"
+                              : "border-border hover:bg-muted",
+                          )}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+
+                    {domainMode === "have" && (
+                      <div className="space-y-2">
+                        <Input
+                          id="domain"
+                          placeholder="studio.co.uk"
+                          className="h-12 rounded-xl"
+                          value={haveDomain}
+                          onChange={(e) => setHaveDomain(e.target.value)}
+                        />
+                        <p className="text-xs text-muted-foreground">
+                          You'll point it at ns0/ns1.thundercloud.uk after setup — we'll walk you
+                          through it.
+                        </p>
+                      </div>
+                    )}
+
+                    {domainMode === "need" && (
+                      <div className="space-y-3">
+                        <form
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            searchDomains(domainQuery);
+                          }}
+                          className="flex gap-2"
+                        >
+                          <Input
+                            placeholder="Search a name, e.g. mybrand"
+                            className="h-12 flex-1 rounded-xl"
+                            value={domainQuery}
+                            onChange={(e) => setDomainQuery(e.target.value)}
+                          />
+                          <button
+                            type="submit"
+                            className="rounded-xl border border-border px-5 text-sm font-semibold hover:bg-muted"
+                          >
+                            {searching ? "…" : "Search"}
+                          </button>
+                        </form>
+                        {results.length > 0 && (
+                          <div className="space-y-1.5 rounded-xl border border-border p-2">
+                            {results.map((r) => (
+                              <button
+                                key={r.domain}
+                                type="button"
+                                onClick={() => setChosenDomain(r)}
+                                className={cn(
+                                  "flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm transition-colors",
+                                  chosenDomain?.domain === r.domain
+                                    ? "bg-sand font-semibold"
+                                    : "hover:bg-muted",
+                                )}
+                              >
+                                <span>{r.domain}</span>
+                                <span>£{r.price.toFixed(2)}/yr</span>
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                        {chosenDomain && (
+                          <p className="text-xs text-muted-foreground">
+                            <strong className="text-foreground">{chosenDomain.domain}</strong> will
+                            be registered for you at checkout — renewals billed yearly, reminders
+                            sent before every expiry.
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
                   <Field
                     id="username"
                     label="Preferred cPanel username"
@@ -113,18 +232,10 @@ function Checkout() {
 
               {step === 1 && (
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <Field
-                    id="card"
-                    label="Card number"
-                    placeholder="4242 4242 4242 4242"
-                    className="sm:col-span-2"
-                  />
-                  <Field id="exp" label="Expiry" placeholder="09 / 29" />
-                  <Field id="cvc" label="CVC" placeholder="123" />
                   <p className="flex items-start gap-2.5 rounded-2xl bg-sand p-4 text-xs text-muted-foreground sm:col-span-2">
                     <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-flame" />
-                    This is a checkout concept. No payment provider is connected yet, so nothing is
-                    charged and no card details are stored or transmitted.
+                    You'll pay securely on Stripe — card details are handled entirely by Stripe, never
+                    by us. You'll be redirected to Stripe to complete payment, then returned here.
                   </p>
                 </div>
               )}
@@ -139,10 +250,10 @@ function Checkout() {
                   </p>
                   <dl className="mt-6 space-y-3 font-mono text-sm">
                     {[
-                      ["cPanel URL", "https://srv-uk-14.halcyon.host:2083"],
-                      ["Username", "studioco"],
+                      ["cPanel URL", "https://cloud789.thundercloud.uk:2083"],
+                      ["Username", "your chosen username"],
                       ["Password", "one-time link, you set it on first login"],
-                      ["Nameservers", "ns1.halcyon.host / ns2.halcyon.host"],
+                      ["Nameservers", "ns0.thundercloud.uk / ns1.thundercloud.uk"],
                       ["FTP + SSH", "enabled"],
                     ].map(([k, v]) => (
                       <div
@@ -154,10 +265,6 @@ function Checkout() {
                       </div>
                     ))}
                   </dl>
-                  <p className="mt-6 rounded-2xl bg-sand p-4 text-xs text-muted-foreground">
-                    Demonstration only: account provisioning is not connected, so no real cPanel
-                    account is created by this flow.
-                  </p>
                 </div>
               )}
             </div>
@@ -172,18 +279,21 @@ function Checkout() {
                 </button>
               )}
               {step < 2 ? (
-                <button
-                  onClick={() => setStep((s) => s + 1)}
-                  className="bg-spectrum inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-flame-foreground shadow-lift transition-transform hover:scale-[1.02]"
-                >
-                  {step === 1 ? (
-                    <>
-                      <CreditCard className="h-4 w-4" /> Review handover
-                    </>
-                  ) : (
-                    "Continue to payment"
-                  )}
-                </button>
+                step === 1 ? (
+                  <a
+                    href={`/checkout.php?plan=${planId}&cycle=${annual ? "annual" : "monthly"}${chosenDomain ? `&domain=${encodeURIComponent(chosenDomain.domain)}` : ""}`}
+                    className="bg-spectrum inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-flame-foreground shadow-lift transition-transform hover:scale-[1.02]"
+                  >
+                    <CreditCard className="h-4 w-4" /> Pay with card
+                  </a>
+                ) : (
+                  <button
+                    onClick={() => setStep((s) => s + 1)}
+                    className="bg-spectrum inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-flame-foreground shadow-lift transition-transform hover:scale-[1.02]"
+                  >
+                    Continue to payment
+                  </button>
+                )
               ) : (
                 <span className="text-sm text-muted-foreground">
                   Connect payments and provisioning to make this order live.
@@ -232,11 +342,14 @@ function Checkout() {
             </div>
             <div className="mt-6 space-y-2 border-t border-border pt-5 text-sm">
               <Row label={`${plan.name} hosting`} value={`£${price.toFixed(2)}/mo`} />
+              {chosenDomain && (
+                <Row label={`Domain — ${chosenDomain.domain}`} value={`£${domainTotal.toFixed(2)}/yr`} />
+              )}
               <Row label="Setup fee" value="£0.00" />
               <Row label="Migration" value="Included" />
               <div className="flex justify-between pt-3 text-base font-bold">
                 <span>Due today</span>
-                <span>£{(annual ? price * 12 : price).toFixed(2)}</span>
+                <span>£{dueToday.toFixed(2)}</span>
               </div>
             </div>
             <ul className="mt-6 space-y-2 text-xs text-muted-foreground">
