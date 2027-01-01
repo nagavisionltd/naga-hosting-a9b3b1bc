@@ -665,7 +665,7 @@ function Handover() {
               <div className="nh-console-top">
                 <span className="nh-window-lights"><i /><i /><i /></span>
                 <span>NAGA HOST / YOUR SPACE</span>
-                <span className="nh-console-secure"><Lock className="h-3 w-3" /> PRIVATE</span>
+                <span className="nh-console-secure">ILLUSTRATIVE VIEW</span>
               </div>
               <div className="nh-console-main">
                 <div className="nh-console-aside">
