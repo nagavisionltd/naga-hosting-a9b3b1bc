@@ -563,3 +563,65 @@ section.bg-foreground .border-background\/15 { border-color: rgba(16,21,12,.18) 
 }
 
 .naga-hero-art > div:first-of-type { background: linear-gradient(135deg, rgba(8,12,6,.12), rgba(8,12,6,.04) 48%, rgba(8,12,6,.28)) !important; }
+
+
+/* Naga Host — light editorial art direction */
+:root {
+  --background: oklch(0.985 0.008 115);
+  --foreground: oklch(0.18 0.025 125);
+  --ink: oklch(0.18 0.025 125);
+  --flame: oklch(0.76 0.2 128);
+  --flame-foreground: oklch(0.16 0.025 125);
+  --orchid: oklch(0.72 0.16 135);
+  --azure: oklch(0.68 0.13 145);
+  --sand: oklch(0.955 0.015 115);
+  --gradient-spectrum: linear-gradient(105deg, #9bc92c 0%, #c4e95b 52%, #e1f4a4 100%);
+  --shadow-lift: 0 22px 60px -32px rgba(30,48,12,.3);
+  --shadow-float: 0 35px 90px -50px rgba(30,48,12,.35);
+}
+.naga-mark { background:#b8ed3b; color:#11150d; border-radius:7px !important; }
+.naga-cta { background:#b8ed3b; color:#11150d; box-shadow:0 12px 30px rgba(125,169,29,.18); }
+.naga-cta:hover,.naga-light-cta:hover { background:#a6d92c; transform:translateY(-2px); }
+.naga-light-hero { background:#f7f8f3; }
+.naga-hero-grain { opacity:.16; background-image:radial-gradient(#9ca58e .55px,transparent .55px); background-size:7px 7px; mask-image:linear-gradient(90deg,#000,transparent 75%); }
+.naga-light-cta { background:#b8ed3b; color:#11150d; box-shadow:0 16px 36px rgba(125,169,29,.2); transition:transform .3s ease,background .3s ease,box-shadow .3s ease; }
+.naga-hero-stage { background:radial-gradient(ellipse at 50% 42%,#303b23 0%,#171d13 40%,#0c100b 100%); box-shadow:0 35px 90px rgba(21,31,13,.2); }
+.naga-stage-grid { opacity:.23; background-image:linear-gradient(rgba(205,255,120,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(205,255,120,.13) 1px,transparent 1px); background-size:44px 44px; transform:perspective(700px) rotateX(58deg) scale(1.8); transform-origin:center 70%; mask-image:linear-gradient(transparent 0%,#000 35%,#000 85%,transparent); }
+.naga-stage-halo { background:radial-gradient(circle,rgba(190,255,75,.25),rgba(150,200,55,.08) 38%,transparent 70%); filter:blur(8px); }
+.naga-stage-core { border:1px solid rgba(210,255,125,.6); border-radius:34%; background:linear-gradient(145deg,rgba(220,255,160,.32),rgba(112,154,44,.08) 38%,rgba(0,0,0,.5)); box-shadow:0 0 65px rgba(183,239,59,.22),inset 0 0 35px rgba(210,255,145,.12); transform:translate(-50%,-50%) rotate(45deg); animation:naga-core-float 7s ease-in-out infinite; }
+.naga-core-inner { border:1px solid rgba(222,255,160,.75); border-radius:28%; background:linear-gradient(145deg,#d5ff80,#8bbd2b 55%,#4b6819); box-shadow:0 0 45px rgba(188,255,70,.35),inset 0 3px 12px rgba(255,255,255,.55); transform:rotate(-45deg); }
+.naga-stage-orbit { position:absolute; left:50%;top:46%;width:72%;height:48%;border:1px solid rgba(203,255,119,.3);border-radius:50%;transform:translate(-50%,-50%) rotate(-27deg); }
+.naga-stage-orbit-two { width:88%;height:66%;transform:translate(-50%,-50%) rotate(52deg);border-color:rgba(203,255,119,.16); }
+.naga-float-window { position:absolute;z-index:12;width:clamp(125px,21%,190px);padding:12px;border:1px solid rgba(255,255,255,.22);border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.07));box-shadow:0 20px 50px rgba(0,0,0,.3);backdrop-filter:blur(15px);color:#fff;animation:naga-window-float 6s ease-in-out infinite; }
+.naga-window-one { left:5%;top:15%;transform:rotate(-8deg); }
+.naga-window-two { right:5%;top:20%;animation-delay:-2s;transform:rotate(7deg); }
+.naga-window-three { right:12%;bottom:23%;animation-delay:-4s;transform:rotate(-5deg); }
+.naga-window-dots { display:block;color:#caff3e;font-size:7px;letter-spacing:2px; }
+.naga-window-title { display:block;margin-top:8px;font-size:8px;font-weight:900;letter-spacing:.13em; }
+.naga-window-image { height:52px;margin-top:9px;border-radius:6px;background:linear-gradient(130deg,rgba(202,255,62,.85),rgba(202,255,62,.12)),linear-gradient(35deg,#20291a,#657b3e); }
+.naga-window-lines { display:grid;gap:4px;margin-top:8px; }
+.naga-window-lines i { display:block;height:3px;border-radius:5px;background:rgba(255,255,255,.32); }
+.naga-window-lines i:nth-child(2){width:72%}.naga-window-lines i:nth-child(3){width:48%}
+.naga-window-meter {display:flex;gap:5px;margin-top:15px}.naga-window-meter i{height:24px;flex:1;border-radius:4px;background:linear-gradient(to top,#a8d934,rgba(202,255,62,.12))}
+.naga-float-window strong {display:block;margin-top:8px;font-size:22px;line-height:1;color:#d5ff80}.naga-float-window small{font-size:7px;letter-spacing:.12em;color:rgba(255,255,255,.55)}
+.naga-window-chart {display:flex;align-items:end;gap:5px;height:47px;margin-top:13px}.naga-window-chart i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#d4ff7a,#739e20)}.naga-window-chart i:nth-child(1){height:30%}.naga-window-chart i:nth-child(2){height:48%}.naga-window-chart i:nth-child(3){height:42%}.naga-window-chart i:nth-child(4){height:72%}.naga-window-chart i:nth-child(5){height:62%}.naga-window-chart i:nth-child(6){height:100%}
+.naga-pricing { background:transparent; }
+.naga-plan-choice { background:#fff; border-color:#e1e5db; }
+.naga-plan-choice.is-selected { background:#171d13; border-color:#b8ed3b; color:#fff; }
+.naga-plan-choice.is-selected .text-muted-foreground { color:rgba(255,255,255,.6); }
+.naga-plan-choice .font-display.text-xl { color:#7da91d; }
+.naga-plan-choice.is-selected .font-display.text-xl { color:#caff3e; }
+.naga-plan-detail { background:radial-gradient(ellipse at 100% 0%,rgba(202,255,62,.1),transparent 36%),#171d13; border-color:rgba(202,255,62,.2); }
+@keyframes naga-core-float { 0%,100%{margin-top:0}50%{margin-top:-12px} }
+@keyframes naga-window-float { 0%,100%{translate:0 0}50%{translate:0 -10px} }
+@media (max-width:639px) {
+  .naga-hero-stage { min-height:410px; border-radius:1.35rem; }
+  .naga-float-window { padding:9px; }
+  .naga-window-image { height:36px; }
+  .naga-window-one { left:3%;top:13%; }
+  .naga-window-two { right:3%;top:19%; }
+  .naga-window-three { right:6%;bottom:23%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .naga-stage-core,.naga-float-window { animation:none !important; }
+}
