@@ -23,6 +23,7 @@ import { PLANS } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import ribbon from "@/assets/ribbon.jpg";
 import fibre from "@/assets/fibre.jpg";
+import heroSlab from "@/assets/hero-slab.jpg";
 
 const BENTO_ART = {
   command: "/images/bento/cpanel-command.png",
@@ -73,8 +74,8 @@ function Nav() {
     <header className="sticky top-0 z-50 border-b border-border/50 bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
         <a href="#top" className="flex items-center gap-2.5">
-          <span className="bg-spectrum h-7 w-7 rounded-lg" />
-          <span className="font-display text-lg font-bold tracking-tight">NagaVision Hosting</span>
+          <span className="naga-mark flex h-8 w-8 items-center justify-center rounded-xl text-xs font-black">N</span>
+          <span className="font-display text-lg font-bold tracking-tight">Naga Host</span>
         </a>
         <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
           <a href="#plans" className="transition-colors hover:text-foreground">
@@ -104,59 +105,69 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="top" className="relative isolate overflow-hidden bg-slate-950 text-white">
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-        className="absolute inset-0 -z-30 h-full w-full object-cover"
-      >
-        <source src="/images/hero/naga-robot-monolith.mp4" type="video/mp4" />
-      </video>
-      <div className="absolute inset-0 -z-20 bg-[linear-gradient(110deg,rgba(2,6,23,0.86)_0%,rgba(2,6,23,0.67)_48%,rgba(2,6,23,0.43)_100%)]" />
-      <div className="absolute inset-0 -z-20 bg-[linear-gradient(0deg,rgba(2,6,23,0.74)_0%,rgba(2,6,23,0.08)_58%,rgba(2,6,23,0.32)_100%)]" />
-      <SignalCanvas className="signal-canvas-hero opacity-45" />
-
-      <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl items-center justify-center px-5 py-32 text-center sm:px-8 lg:min-h-[calc(100vh-4rem)] lg:py-[9rem]">
-        <div className="w-full">
-          <div className="relative z-10 mx-auto max-w-5xl">
-            <Reveal className="mx-auto max-w-5xl">
-              <h1 className="mt-3 text-[clamp(3.1rem,7vw,6.4rem)] leading-[0.9] font-extrabold tracking-[-0.055em]">
-                Hosting built for
-                <br />
-                <span className="text-spectrum">founders, creators</span>
-                <br />
-                &amp; businesses.
-              </h1>
-            </Reveal>
-
-            <Reveal delay={120} className="mt-6 flex flex-col items-center">
-              <p className="max-w-2xl text-base leading-relaxed text-slate-100 sm:text-lg">
-                Choose your plan, pay securely, and get full cPanel access by email. You control
-                your files, your data, and your self-hosted WordPress site.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
-                <Link
-                  to="/checkout"
-                  search={{ plan: "studio" }}
-                  className="bg-spectrum group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-flame-foreground shadow-float transition-transform hover:scale-[1.02]"
-                >
-                  Choose your plan
-                  <MoveRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <a
-                  href="#plans"
-                  className="text-sm font-semibold text-slate-100 underline-offset-8 transition-colors hover:text-white hover:underline"
-                >
-                  See the three packages
-                </a>
-              </div>
-            </Reveal>
-          </div>
+    <section id="top" className="naga-hero relative isolate overflow-hidden text-white">
+      <div className="naga-hero-grid absolute inset-0" aria-hidden="true" />
+      <div className="naga-hero-glow absolute -right-40 top-10 h-[34rem] w-[34rem] rounded-full" aria-hidden="true" />
+      <SignalCanvas className="signal-canvas-hero opacity-30" />
+      <div className="relative mx-auto grid min-h-[min(850px,calc(100svh-4rem))] max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:py-28">
+        <div className="relative z-10 max-w-3xl">
+          <Reveal>
+            <p className="naga-kicker mb-7 inline-flex items-center gap-3 text-xs font-bold uppercase">
+              <span className="h-2 w-2 rounded-full bg-[var(--flame)] shadow-[0_0_18px_var(--flame)]" />
+              Naga Host · Hosting without the handcuffs
+            </p>
+            <h1 className="max-w-3xl text-[clamp(3.6rem,7.2vw,7.2rem)] leading-[0.86] font-extrabold tracking-[-0.075em]">
+              Your website.
+              <br />
+              Your space.
+              <br />
+              <span className="text-spectrum">Your rules.</span>
+            </h1>
+          </Reveal>
+          <Reveal delay={100} className="mt-8 max-w-xl">
+            <p className="text-base leading-relaxed text-white/70 sm:text-lg">
+              Serious hosting for people building something. Fast NVMe storage, full cPanel control,
+              free migration and a human team when you need us.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                to="/checkout"
+                search={{ plan: "studio" }}
+                className="naga-cta group inline-flex items-center gap-3 rounded-full px-7 py-4 text-sm font-bold"
+              >
+                Find your hosting <MoveRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <a href="#plans" className="text-sm font-semibold text-white/65 underline-offset-8 transition-colors hover:text-white hover:underline">
+                Explore the plans
+              </a>
+            </div>
+            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-xs font-semibold uppercase tracking-[0.14em] text-white/50">
+              <span>NVMe storage</span>
+              <span>Full cPanel access</span>
+              <span>Free migration</span>
+            </div>
+          </Reveal>
         </div>
+        <Reveal delay={180} className="relative z-10 mx-auto w-full max-w-[620px] lg:ml-auto">
+          <div className="naga-hero-art relative overflow-hidden rounded-[2rem]">
+            <img src={heroSlab} alt="Sculptural high-performance server hardware" fetchPriority="high" className="aspect-[4/5] w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080b08]/75 via-transparent to-white/5" />
+            <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 sm:inset-x-7 sm:bottom-7">
+              <div>
+                <p className="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[#caff3e]">Built for what’s next</p>
+                <p className="mt-2 max-w-[16rem] text-xl font-bold leading-tight text-white sm:text-2xl">The foundations behind your next big thing.</p>
+              </div>
+              <span className="hidden rounded-full border border-white/25 bg-black/25 px-4 py-2 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md sm:inline-flex">Naga infrastructure</span>
+            </div>
+          </div>
+          <div className="naga-orbit-note absolute -left-5 top-12 hidden rounded-2xl border border-white/15 bg-[#11170f]/90 px-5 py-4 shadow-2xl backdrop-blur-xl sm:block">
+            <span className="block text-[0.58rem] font-bold uppercase tracking-[0.18em] text-white/45">Your control</span>
+            <span className="mt-1 block text-sm font-bold text-white">Your files. Your data.</span>
+          </div>
+        </Reveal>
+      </div>
+      <div className="naga-hero-foot relative z-10 mx-auto flex max-w-7xl items-center justify-between border-t border-white/10 px-5 py-4 text-[0.6rem] font-bold uppercase tracking-[0.18em] text-white/35 sm:px-8">
+        <span>Making digital space work harder</span><span>01 / Hosting</span>
       </div>
     </section>
   );
@@ -683,7 +694,7 @@ function Footer() {
     <footer className="border-t border-border">
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center">
         <div className="flex items-center gap-2.5">
-          <span className="bg-spectrum h-6 w-6 rounded-md" />
+          <span className="naga-mark flex h-7 w-7 items-center justify-center rounded-lg text-[0.65rem] font-black">N</span>
           <span className="font-display font-bold">NagaVision Hosting</span>
         </div>
         <p className="text-sm text-muted-foreground">
