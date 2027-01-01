@@ -96,26 +96,26 @@ function Hero() {
               NagaVision presents · Naga Host
             </p>
             <h1 className="max-w-[12ch] font-display text-[clamp(3.8rem,7.2vw,7.6rem)] leading-[0.82] font-extrabold tracking-[-0.085em]">
-              YOUR SITE.
+              GET ONLINE.
               <br />
-              <span className="text-[#7da91d]">YOUR</span> RULES.
+              <span className="text-[#7da91d]">STAY</span> ONLINE.
               <br />
-              <span className="text-[#a8b0a0]">NO LIMITS.</span>
+              <span className="text-[#a8b0a0]">GROW BIGGER.</span>
             </h1>
           </Reveal>
           <Reveal delay={120} className="mt-8 max-w-xl">
             <p className="text-base leading-relaxed text-[#53594f] sm:text-lg">
-              The space to build, grow and take control. Fast NVMe hosting, full cPanel access and a real team behind you.
+              Launch a business website, keep an existing site running, or power your own ecommerce store. Straightforward hosting with the control and support to grow.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a href="#plans" className="naga-light-cta group inline-flex items-center gap-3 rounded-full px-7 py-4 text-sm font-extrabold">
-                Find your hosting <MoveRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                Find your plan <MoveRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </a>
               <span className="text-sm font-semibold text-[#73796e]">From £10 / month</span>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#d9ded2] pt-6 text-[0.62rem] font-extrabold uppercase tracking-[0.16em] text-[#747b6d]">
-              <span>NVMe performance</span>
-              <span>Full cPanel control</span>
+              <span>Business websites</span>
+              <span>Online stores</span>
               <span>Free migration</span>
             </div>
           </Reveal>
@@ -156,6 +156,36 @@ function Hero() {
   );
 }
 
+function AudiencePaths() {
+  const paths = [
+    { number: "01", title: "Get Online", hook: "Starting a business website?", body: "Get your business online with reliable hosting, professional email and the tools to build your presence.", price: "Plans from £10 / month", plan: "launch" },
+    { number: "02", title: "Stay Online", hook: "Already have a website?", body: "Keep your existing website running. Move your hosting to Naga with free migration and full cPanel control.", price: "Plans from £10 / month", plan: "launch" },
+    { number: "03", title: "Power Your Store", hook: "Running an ecommerce business?", body: "Give your online shop room to grow with more storage, multiple websites and resources for a busier business.", price: "Growing plans from £25 / month", plan: "studio" },
+  ];
+  return (
+    <section className="naga-audience-paths bg-[#f7f8f3] px-5 py-20 text-[#11140f] sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-[1500px]">
+        <Reveal className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div><p className="text-[0.65rem] font-extrabold uppercase tracking-[0.2em] text-[#71834a]">What do you need?</p><h2 className="mt-3 max-w-3xl font-display text-[clamp(2.5rem,5vw,5rem)] font-extrabold leading-[0.9] tracking-[-0.07em]">YOUR NEXT MOVE<span className="block text-[#7da91d]">STARTS HERE.</span></h2></div>
+          <p className="max-w-sm text-base leading-relaxed text-[#62695c]">Choose what you are here to do. We will get you to the right hosting option and price, fast.</p>
+        </Reveal>
+        <div className="grid gap-4 lg:grid-cols-3">
+          {paths.map((path, i) => (
+            <Reveal key={path.number} delay={i * 90}>
+              <a href={"#plans-" + path.plan} className="naga-audience-card group flex h-full min-h-[330px] flex-col rounded-[1.6rem] border border-[#dfe4d8] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#a8cf4a] hover:shadow-[0_24px_60px_-35px_rgba(36,54,14,.35)] sm:p-8">
+                <span className="text-[0.62rem] font-extrabold tracking-[0.18em] text-[#8a9380]">{path.number} / NAGA HOST</span>
+                <h3 className="mt-8 font-display text-3xl font-extrabold tracking-[-0.05em]">{path.title}</h3>
+                <p className="mt-2 text-sm font-bold text-[#7da91d]">{path.hook}</p>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#62695c]">{path.body}</p>
+                <div className="mt-auto flex items-end justify-between gap-3 border-t border-[#e8ebe4] pt-6"><div><p className="text-[0.58rem] font-extrabold uppercase tracking-[0.13em] text-[#899080]">Starting point</p><p className="mt-1 text-sm font-extrabold">{path.price}</p></div><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#b8ed3b] text-[#11140f] transition-transform group-hover:translate-x-1"><MoveRight className="h-5 w-5" /></span></div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 function Marquee() {
   return (
     <div className="mt-14 overflow-hidden border-y border-border/60 py-6">
@@ -265,6 +295,7 @@ function Pricing() {
         <Reveal className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
           {PLANS.map((item, i) => (
             <button
+              id={"plans-" + item.id}
               key={item.id}
               onClick={() => setSelectedPlan(i)}
               className={cn(
@@ -691,8 +722,9 @@ function Landing() {
       <Nav />
       <main>
         <Hero />
-        <Handover />
+        <AudiencePaths />
         <Pricing />
+        <Handover />
         <Faq />
         <FinalCta />
       </main>
