@@ -27,11 +27,13 @@ import heroSlab from "@/assets/hero-slab.jpg";
 import ribbon from "@/assets/ribbon.jpg";
 
 const HANDBOOK_URL = "/Orchestrating_Digital_Worlds.pdf";
+// Set this to /media/naga-host-hero.mp4 once the Google Flow loop is added.
+const HERO_VIDEO_SRC: string | null = null;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Naga Host Hosting — Fast cPanel Hosting, Live in 60 Seconds" },
+      { title: "Naga Host — Premium cPanel Hosting for Business Websites & Online Stores" },
       {
         name: "description",
         content:
@@ -158,6 +160,7 @@ function NagaSignalScene() {
     glow.position.set(1.6, 1.2, 3);
     scene.add(glow);
 
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     let pointerX = 0;
     let pointerY = 0;
@@ -170,6 +173,7 @@ function NagaSignalScene() {
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
+      if (prefersReducedMotion) renderer.render(scene, camera);
     };
 
     const onPointerMove = (event: PointerEvent) => {
@@ -195,7 +199,8 @@ function NagaSignalScene() {
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(host);
     host.addEventListener("pointermove", onPointerMove);
-    animate();
+    if (prefersReducedMotion) renderer.render(scene, camera);
+    else animate();
 
     return () => {
       window.cancelAnimationFrame(frame);
@@ -222,6 +227,7 @@ function Hero() {
 
   useEffect(() => {
     const context = gsap.context(() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.fromTo(".nh-hero-copy > *", { autoAlpha: 0, y: 24 }, {
         autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12, ease: "power3.out", delay: 0.12,
       });
@@ -238,6 +244,7 @@ function Hero() {
   return (
     <section id="top" ref={heroRef} className="nh-hero relative isolate overflow-hidden">
       <div className="nh-hero-backdrop" style={{ backgroundImage: "url(" + heroSlab + ")" }} aria-hidden="true" />
+      {HERO_VIDEO_SRC && <video className="nh-hero-video" autoPlay muted loop playsInline poster={heroSlab} aria-hidden="true"><source src={HERO_VIDEO_SRC} type="video/mp4" /></video>}
       <div className="nh-hero-vignette" aria-hidden="true" />
       <div className="nh-hero-grid" aria-hidden="true" />
       <div className="nh-hero-shell relative z-10 mx-auto grid max-w-[1500px] items-center px-5 sm:px-8">
