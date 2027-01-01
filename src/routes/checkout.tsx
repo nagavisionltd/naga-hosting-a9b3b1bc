@@ -74,7 +74,7 @@ function Checkout() {
       <header className="border-b border-border bg-background/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="bg-spectrum h-7 w-7 rounded-lg" />
+            <span className="naga-mark flex h-8 w-8 items-center justify-center rounded-xl text-xs font-black">N</span>
             <span className="font-display text-lg font-bold">Naga Host</span>
           </Link>
           <span className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground">
