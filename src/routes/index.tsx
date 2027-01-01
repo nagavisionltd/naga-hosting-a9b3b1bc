@@ -74,9 +74,6 @@ function Nav() {
           <a href="#handover" className="transition-colors hover:text-foreground">
             How it works
           </a>
-          <a href="#reality-sprint" className="transition-colors hover:text-foreground">
-            Reality Sprint
-          </a>
           <a href="#faq" className="transition-colors hover:text-foreground">
             FAQ
           </a>
@@ -236,21 +233,21 @@ function Pricing() {
   return (
     <section
       id="plans"
-      className="mx-auto flex max-w-7xl flex-col justify-center px-5 py-40 sm:px-8 lg:py-[9rem]"
+      className="naga-pricing mx-auto flex max-w-7xl flex-col justify-center px-5 py-28 sm:px-8 lg:py-36"
     >
       <Reveal className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.24em] text-muted-foreground uppercase">
-            Packages
+            Hosting packages · no surprises
           </p>
           <h2 className="mt-3 text-[clamp(1.8rem,3.8vw,3.25rem)] leading-[1.02] font-bold">
-            Three sizes. One <span className="text-spectrum">very good</span> platform.
+            Find the right <span className="text-spectrum">space to grow.</span>
           </h2>
         </div>
         <div className="inline-flex shrink-0 items-center rounded-full border border-border bg-card p-1 text-xs font-semibold sm:text-sm">
           {[
             ["Monthly", false],
-            ["Annual · save 20%", true],
+            ["Annual billing", true],
           ].map(([label, val]) => (
             <button
               key={String(label)}
@@ -275,9 +272,9 @@ function Pricing() {
               key={item.id}
               onClick={() => setSelectedPlan(i)}
               className={cn(
-                "relative rounded-2xl border p-4 text-left transition-all lg:p-5",
+                "naga-plan-choice relative rounded-2xl border p-4 text-left transition-all lg:p-5",
                 i === selectedPlan
-                  ? "border-flame/50 bg-card shadow-lift ring-1 ring-flame/30"
+                  ? "is-selected border-flame/50 bg-card shadow-lift ring-1 ring-flame/30"
                   : "border-border bg-card/50 hover:bg-card",
               )}
             >
@@ -300,7 +297,7 @@ function Pricing() {
         </Reveal>
 
         <Reveal delay={120}>
-          <article className="relative flex h-full min-h-[25rem] flex-col overflow-hidden rounded-[2rem] border border-border bg-card p-6 shadow-float sm:p-8">
+          <article className="naga-plan-detail relative flex h-full min-h-[25rem] flex-col overflow-hidden rounded-[2rem] border border-border bg-card p-6 shadow-float sm:p-8">
             <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-spectrum opacity-15 blur-3xl" />
             <div className="relative flex items-start justify-between gap-5">
               <div>
@@ -703,7 +700,6 @@ function Landing() {
         <Hero />
         <Handover />
         <Pricing />
-        <RealitySprint />
         <Faq />
         <HandbookBanner />
         <FinalCta />
