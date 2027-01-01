@@ -1925,7 +1925,7 @@ body {
     letter-spacing: .08em;
   }
 
-  .nh-routes .max-w-\\[1500px\\] { padding-top: 72px; padding-bottom: 76px; }
+  .nh-routes > .relative.z-10 { padding-top: 72px; padding-bottom: 76px; }
   .nh-routes-heading { margin-bottom: 30px; }
   .nh-routes-heading h2 { font-size: clamp(2.8rem, 13vw, 4.1rem); }
   .nh-routes-heading > p { font-size: 14px; }
@@ -2001,4 +2001,21 @@ body {
     transition: none !important;
   }
   .nh-path-card:hover { transform: none; }
+}
+
+
+.nh-hero-video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .34;
+  filter: saturate(.78) contrast(1.08);
+  pointer-events: none;
+}
+
+@media (max-width: 639px) {
+  .nh-hero-video { opacity: .24; }
 }
