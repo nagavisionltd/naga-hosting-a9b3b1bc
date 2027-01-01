@@ -78,13 +78,9 @@ function Nav() {
             FAQ
           </a>
         </nav>
-        <Link
-          to="/checkout"
-          search={{ plan: "studio" }}
-          className="bg-spectrum inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-flame-foreground shadow-lift transition-transform hover:scale-[1.03]"
-        >
-          Get hosting <ArrowRight className="h-4 w-4" />
-        </Link>
+        <a href="#plans" className="naga-cta inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold">
+          View plans <ArrowRight className="h-4 w-4" />
+        </a>
       </div>
     </header>
   );
@@ -117,18 +113,15 @@ function Hero() {
               free migration and a human team when you need us.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                to="/checkout"
-                search={{ plan: "studio" }}
-                className="naga-cta group inline-flex items-center gap-3 rounded-full px-7 py-4 text-sm font-bold"
-              >
-                Find your hosting <MoveRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Link>
+              <a href="#plans" className="naga-cta group inline-flex items-center gap-3 rounded-full px-7 py-4 text-sm font-bold">
+                Explore hosting <MoveRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </a>
               <a href="#plans" className="text-sm font-semibold text-white/65 underline-offset-8 transition-colors hover:text-white hover:underline">
                 Explore the plans
               </a>
             </div>
-            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-xs font-semibold uppercase tracking-[0.14em] text-white/50">
+            <p className="mt-4 text-xs font-semibold tracking-wide text-white/55">Plans from <span className="font-bold text-[#caff3e]">£10/month</span> · No setup fee</p>
+            <div className="mt-9 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-xs font-semibold uppercase tracking-[0.14em] text-white/50">
               <span>NVMe storage</span>
               <span>Full cPanel access</span>
               <span>Free migration</span>
@@ -137,7 +130,7 @@ function Hero() {
         </div>
         <Reveal delay={180} className="relative z-10 mx-auto w-full max-w-[620px] lg:ml-auto">
           <div className="naga-hero-art relative overflow-hidden rounded-[2rem]">
-            <img src={heroSlab} alt="Sculptural high-performance server hardware" fetchPriority="high" className="aspect-[4/5] w-full object-cover" />
+            <img src={heroSlab} alt="Sculptural technology-inspired hardware" fetchPriority="high" className="aspect-[4/5] w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#080b08]/75 via-transparent to-white/5" />
             <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 sm:inset-x-7 sm:bottom-7">
               <div>
