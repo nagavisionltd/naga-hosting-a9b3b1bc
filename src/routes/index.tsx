@@ -576,8 +576,8 @@ function Faq() {
             Questions, answered plainly.
           </h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Tap a question for the detail. Still unsure? Our team replies in about three minutes,
-            day or night.
+            Tap a question for the detail. Still unsure? Send us a message and we’ll help you
+            choose the right package before you sign up.
           </p>
         </Reveal>
         <Reveal delay={100}>
@@ -657,14 +657,10 @@ function FinalCta() {
         <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground sm:text-xl">
           Thirty-day refund. Free migration. Your cPanel login in under a minute.
         </p>
-        <Link
-          to="/checkout"
-          search={{ plan: "studio" }}
-          className="bg-spectrum group mt-7 inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-semibold text-flame-foreground shadow-float transition-transform hover:scale-[1.02]"
-        >
-          Choose your package
+        <a href="#plans" className="naga-cta group mt-7 inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-bold">
+          Compare hosting plans
           <MoveRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-        </Link>
+        </a>
       </Reveal>
     </section>
   );
