@@ -130,7 +130,7 @@ function Hero() {
         </div>
         <Reveal delay={180} className="relative z-10 mx-auto w-full max-w-[620px] lg:ml-auto">
           <div className="naga-hero-art relative overflow-hidden rounded-[2rem]">
-            <img src={heroSlab} alt="Sculptural technology-inspired hardware" fetchPriority="high" className="aspect-[4/5] w-full object-cover" />
+            <img src={heroSlab} alt="Modernist glass architecture with an illuminated facade" fetchPriority="high" className="aspect-[4/5] w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#080b08]/75 via-transparent to-white/5" />
             <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 sm:inset-x-7 sm:bottom-7">
               <div>
