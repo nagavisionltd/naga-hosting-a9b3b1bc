@@ -1,26 +1,23 @@
-# Ascend Hosting
+# Naga Host
 
-Build a new standalone, high-end hosting sales landing page inspired by hosting.nagavision.uk, but create an original design. Light theme, premium Apple-meets-Nike art direction: oversized expressive imagery, confident typography (avoid generic/basic fonts), generous whitespace, clean colorful gradients and accents, editorial layout, and refined scroll-triggered motion. The primary goal is converting visitors into hosting-package signups. Include clear hosting tiers, comparison/benefits, social proof, FAQs, a strong CTA journey, and a checkout/sign-up flow concept that makes clear that after payment the customer receives their full cPanel account login. Make it fully responsive and visually ambitious. Use suitable original/generated visuals rather than copying site assets. If persistent signups/payments/cPanel provisioning need backend connections, clearly scaffold the UI and explain what needs connecting; do not claim real provisioning works until configured.
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://naga-hosting.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0d0510df-ddca-4131-a090-fb2ac6cf242d).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Naga Host is NagaVision's website-hosting storefront. The landing page presents the hosting plans, explains the cPanel handover, answers buyer questions and routes customers into the existing checkout flow.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- Install: `pnpm install --frozen-lockfile`
+- Local development: `pnpm dev`
+- Production/static cPanel build: `pnpm build`
+- Cloudflare Worker branch preview: `pnpm run build:worker-preview`
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+The normal build keeps TanStack Start's SPA shell for the cPanel/static hosting path. The Worker preview build disables SPA shell prerendering and builds the SSR Worker output for Cloudflare's branch preview pipeline.
+
+## Safety
+
+- `main` is the production branch.
+- Visual work is developed from `production-visual-refresh-base` on `naga-host-visual-refresh`.
+- Branch previews are non-production. Do not run `wrangler versions deploy` or merge to `main` without explicit release approval.
+- Preserve the existing checkout PHP endpoint, plan identifiers, prices and domain-search integration when changing the storefront.
+
+## Brand direction
+
+Naga Host uses a dark charcoal foundation, electric-lime accent, editorial typography, strong existing photography and restrained GSAP motion. Prioritise clarity, trust and the path to choosing a hosting plan.
