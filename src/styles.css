@@ -1707,17 +1707,23 @@ body {
 .nh-final-image {
   position: absolute;
   inset: 0;
-  background-position: center;
-  background-size: cover;
-  opacity: .23;
-  filter: saturate(.62) contrast(1.16);
+  opacity: .9;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(202,255,62,.13), transparent 28%),
+    radial-gradient(ellipse at 18% 78%, rgba(55,148,162,.22), transparent 38%),
+    radial-gradient(ellipse at 84% 16%, rgba(78,120,158,.18), transparent 35%);
 }
 
 .nh-final-image::after {
   position: absolute;
   inset: 0;
   content: "";
-  background: linear-gradient(90deg, rgba(5,12,20,.95), rgba(5,12,20,.65) 50%, rgba(5,12,20,.88));
+  background-image:
+    linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px);
+  background-size: 90px 90px;
+  opacity: .22;
+  mask-image: radial-gradient(ellipse at center, #000, transparent 76%);
 }
 
 .nh-final-glow {
