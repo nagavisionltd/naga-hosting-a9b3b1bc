@@ -6,11 +6,14 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const isWorkerPreview = process.env.CF_WORKER_PREVIEW === "1";
+
 export default defineConfig({
   tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
     server: { entry: "server" },
+    // Keep the static SPA shell for the cPanel production build. Cloudflare branch
+    // previews use Worker SSR output to avoid the Nitro/SPA prerender preview bug.
+    spa: { enabled: !isWorkerPreview },
   },
   vite: {
     server: {
